@@ -1,41 +1,39 @@
 # Intern Data – Internship Reports
 
-Each folder belongs to one intern and contains:
+Each intern's folder contains:
 
 | File | What it is |
 |---|---|
-| `*.pdf` (original) | The internship certificate issued by the organization |
-| `Internship_Report_<Name>.pdf` | The finished internship report (ready to print) |
-| `Internship_Report_<Name>.tex` | The editable source of the report |
-| `certificate.png` | The certificate rendered as an image for Appendix A |
+| certificate (`.pdf`) | The internship certificate issued by the organization |
+| `Internship_Report_<Name>.docx` | The internship report in Microsoft Word, ready to edit and print |
 
 All reports use the same University of Kotli AJK report layout (based on the
 department's FYP thesis format): cover page with university logo, Internship
 Details, Plagiarism Free Certificate, Abstract, Acknowledgment, Table of
 Contents, List of Tables, eight chapters, References and the certificate as
-Appendix A. Font: Times New Roman, 12 pt, 1.5 line spacing, A4.
-
-The shared layout lives in `_template/` (`uok-internship.sty` and the logo).
+Appendix A. Font: Times New Roman 12 pt, 1.5 line spacing, A4.
 
 ## Before submitting
 
-Open the student's `.tex` file and fill in the lines at the top:
+Open the Word file and fill in:
 
-- `\RegNo` – registration number (currently `2022-UOK-XXXXX`)
-- `\StudentEmail` – student email
-- `\Supervisor` / `\SupervisorDesig` – university supervisor and designation
+- registration number (currently `2022-UOK-XXXXX`)
+- student email (currently `email@example.com`)
+- university supervisor name and designation (currently `Supervisor Name`)
+- the similarity % on the Plagiarism page, and signatures
 
-Then rebuild the PDF (below). The similarity % on the Plagiarism page and the
-signatures are left blank to be filled by hand.
+If page numbers change after editing, right-click the Table of Contents and
+choose **Update Field → Update entire table**.
 
 ## Adding a new intern
 
 1. Create a folder with the intern's name and put the certificate PDF in it.
-2. Copy an existing `Internship_Report_*.tex` into the folder, rename it
-   `Internship_Report_<Name>.tex`, and update the details block at the top
-   and the chapter content to match the new internship.
-3. Run `python build.py "<Folder Name>"` (or `python build.py` for all).
+2. Copy one of the files in `_sources/` to `_sources/<Folder Name>.tex` and
+   rewrite the details block at the top and the chapter text for the new
+   internship.
+3. Run `python build_reports.py "<Folder Name>"` (or `python build_reports.py`
+   for everyone). The Word report is written into the intern's folder.
 
-`build.py` needs a LaTeX installation (MiKTeX or TeX Live) and
-`pip install pymupdf`. The `.tex` files can also be compiled on Overleaf
-(upload the student folder together with `_template/`).
+Requires `pip install python-docx pymupdf pillow`. If Microsoft Word is
+installed, the script also lets Word fill in the Table of Contents page
+numbers.
