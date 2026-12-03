@@ -20,6 +20,7 @@ import sys
 import pymupdf
 from docx import Document
 from docx.enum.section import WD_SECTION
+from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK, WD_TAB_ALIGNMENT, WD_TAB_LEADER
 from docx.oxml import OxmlElement
@@ -222,11 +223,15 @@ def parse_body(body):
                 break
         else:
             m = re.match(r"\\CertificateAppendix\{.*\}", l)
+            dm = re.match(r"\\diagram\{([^}]*)\}\{(.*)\}\s*$", l)
             if m:
                 end_para()
                 blocks.append(("certificate", None))
+            elif dm:
+                end_para()
+                blocks.append(("diagram", (dm.group(1), dm.group(2))))
             elif l in ("\\MakeTitlePage", "\\MakeInternshipDetails", "\\MakePlagiarismCertificate",
-                       "\\tableofcontents", "\\listoftables"):
+                       "\\tableofcontents", "\\listoftables", "\\listoffigures"):
                 end_para()
                 blocks.append((l[1:], None))
             elif l.startswith("\\pagenumbering"):
@@ -359,7 +364,7 @@ class Report:
         self.refs, self.toc = self.number()
         self.doc = Document()
         self.styles()
-        self.chap = self.sec = self.sub = self.tab = 0
+        self.chap = self.sec = self.sub = self.tab = self.fig = 0
 
     def v(self, name):
         return expand(self.m[name], self.m)
@@ -421,9 +426,14 @@ class Report:
         cap.paragraph_format.space_before = Pt(8)
         cap.paragraph_format.space_after = Pt(4)
         cap.paragraph_format.keep_with_next = True
+        fc = st.add_style("Figure Caption", WD_STYLE_TYPE.PARAGRAPH)
+        fc.base_style = n
+        set_run_font(fc, 11)
+        fc.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        fc.paragraph_format.space_before = Pt(4)
+        fc.paragraph_format.space_after = Pt(12)
         lb = st["List Bullet"]
         lb.paragraph_format.space_after = Pt(4)
-        from docx.enum.style import WD_STYLE_TYPE
         ft = st.add_style("Front Title", WD_STYLE_TYPE.PARAGRAPH)
         ft.base_style = n
         set_run_font(ft, 20, bold=True)
@@ -595,7 +605,7 @@ class Report:
                 ["Department", "\\OrgDepartment"], ["Position Held", "\\Position"],
                 ["Internship Period", "\\StartDate{} to \\EndDate{} (\\Duration)"],
                 ["Organizational Supervisor", "\\OrgSupervisor, \\OrgSupervisorDesig"],
-                ["Area of Specialization", "Human Resource Management"]]
+                ["Area of Specialization", self.m.get("Specialization", "Human Resource Management")]]
         rows = [[self.r(a, bold=True), self.r(b)] for a, b in rows]
         self.grid(rows, [4.6, TEXT_WIDTH_CM - 4.6], header=False)
         self.doc.add_paragraph()
@@ -658,16 +668,52 @@ class Report:
         add_field(p, 'TOC \\h \\z \\t "Caption,1"',
                   "Right-click here and choose \u201cUpdate Field\u201d to list the tables.")
 
+    def lof_page(self):
+        self.front_title("List of Figures")
+        p = self.doc.add_paragraph()
+        add_field(p, 'TOC \\h \\z \\t "Figure Caption,1"',
+                  "Right-click here and choose \u201cUpdate Field\u201d to list the figures.")
+
+    def diagram(self, key, caption):
+        import diagrams
+        sys.path.insert(0, SRC)
+        from diagram_specs import SPECS
+        im = diagrams.render(SPECS[key])
+        buf = io.BytesIO()
+        im.save(buf, "PNG", dpi=(430, 430))
+        buf.seek(0)
+        w, h = im.size
+        width = min(14.0, 11.5 * w / h)          # tall diagrams are capped at 11.5 cm high
+        p = self.doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.space_before = Pt(8)
+        p.paragraph_format.keep_with_next = True
+        p.paragraph_format.line_spacing = 1.0
+        p.add_run().add_picture(buf, width=Cm(width))
+        self.fig += 1
+        c = self.doc.add_paragraph(style="Figure Caption")
+        r = c.add_run(f"Figure {self.chap}.{self.fig}: ")
+        r.bold = True
+        add_runs(c, inline(caption, self.refs))
+
     def certificate(self):
         self.heading("Appendix A: Internship Certificate", 1, page_break=True)
         self.para("The internship completion certificate issued by \\Organization{} is reproduced below.")
-        pdfs = [f for f in glob.glob(os.path.join(self.folder, "*.pdf"))]
-        if not pdfs:
+        files = [f for f in glob.glob(os.path.join(self.folder, "*"))
+                 if f.lower().endswith((".pdf", ".jpg", ".jpeg", ".png"))
+                 and not os.path.basename(f).startswith("Internship_Report_")]
+        if not files:
             self.para("[Certificate to be attached]", align=WD_ALIGN_PARAGRAPH.CENTER)
             return
-        page = pymupdf.open(pdfs[0])[0]
-        png = page.get_pixmap(dpi=150).tobytes("png")
-        w, h = page.rect.width, page.rect.height
+        if files[0].lower().endswith(".pdf"):
+            page = pymupdf.open(files[0])[0]
+            png = page.get_pixmap(dpi=150).tobytes("png")
+            w, h = page.rect.width, page.rect.height
+        else:
+            from PIL import Image
+            with open(files[0], "rb") as f:
+                png = f.read()
+            w, h = Image.open(io.BytesIO(png)).size
         width = min(TEXT_WIDTH_CM, 17.5 * w / h)
         p = self.doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -703,6 +749,10 @@ class Report:
                 self.toc_page()
             elif kind == "listoftables":
                 self.lot_page()
+            elif kind == "listoffigures":
+                self.lof_page()
+            elif kind == "diagram":
+                self.diagram(*d)
             elif kind == "chapter":
                 if d["star"]:
                     if d["toc"]:
@@ -711,7 +761,7 @@ class Report:
                         self.front_title(d["title"])
                     continue
                 self.chap += 1
-                self.sec = self.tab = 0
+                self.sec = self.tab = self.fig = 0
                 # "Chapter N" and the title form one Heading 1, so the TOC reads
                 # "Chapter N  Title ..... page"
                 p = self.doc.add_paragraph(style="Heading 1")

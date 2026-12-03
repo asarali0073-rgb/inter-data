@@ -10,8 +10,13 @@ Each intern's folder contains:
 All reports use the same University of Kotli AJK report layout (based on the
 department's FYP thesis format): cover page with university logo, Internship
 Details, Plagiarism Free Certificate, Abstract, Acknowledgment, Table of
-Contents, List of Tables, eight chapters, References and the certificate as
-Appendix A. Font: Times New Roman 12 pt, 1.5 line spacing, A4.
+Contents, List of Tables, List of Figures, eight chapters, References and the
+certificate as Appendix A. Font: Times New Roman 12 pt, 1.5 line spacing, A4.
+
+Each report has diagrams drawn for that intern's own work (organization chart,
+workflows of the tasks they did, process cycles and an internship timeline).
+They are defined in `_sources/diagram_specs.py` and placed in a report with
+`\diagram{key}{Caption}`.
 
 ## Before submitting
 
