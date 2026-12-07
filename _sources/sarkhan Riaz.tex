@@ -1,0 +1,668 @@
+\documentclass[12pt,a4paper]{report}
+\makeatletter\def\input@path{{../_template/}}\makeatother
+\usepackage{uok-internship}
+\graphicspath{{../_template/}{./}}
+
+% ======================= Report details =========================
+% PLACEHOLDER REPORT: no certificate received yet. Replace every item in
+% [square brackets] with the details on the certificate, then adjust the
+% chapter text to the actual work. Also fill "XXXXX" / "Supervisor Name".
+\newcommand{\ReportTitle}{Internship Report at [Organization Name]\\ (HR Analytics and Workforce Planning)}
+\newcommand{\Organization}{[Organization Name]}
+\newcommand{\OrgShort}{[Organization]}
+\newcommand{\OrgLocation}{[Organization Address]}
+\newcommand{\OrgDepartment}{Human Resource Department (HR Analytics)}
+\newcommand{\Position}{HR Intern (HR Analytics and Workforce Planning)}
+\newcommand{\StartDate}{[Start Date]}
+\newcommand{\EndDate}{[End Date]}
+\newcommand{\Duration}{8 weeks}
+\newcommand{\OrgSupervisor}{[Supervisor Name]}
+\newcommand{\OrgSupervisorDesig}{[Supervisor Designation]}
+\newcommand{\Session}{2022-2026}
+\newcommand{\Degree}{Bachelor of Science in Human Resource Management}
+\newcommand{\Department}{Department of Management Sciences}
+\newcommand{\Faculty}{Faculty of Management Sciences}
+\newcommand{\StudentName}{Sarkhan Riaz}
+\newcommand{\FatherName}{[Father Name]}
+\newcommand{\RegNo}{2022-UOK-XXXXX}
+\newcommand{\StudentEmail}{email@example.com}
+\newcommand{\Supervisor}{Supervisor Name}
+\newcommand{\SupervisorDesig}{Lecturer, Department of Management Sciences}
+\newcommand{\SubmissionDate}{December 2026}
+% ================================================================
+
+\begin{document}
+\MakeTitlePage
+\pagenumbering{roman}
+\MakeInternshipDetails
+\MakePlagiarismCertificate
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+This report presents the eight-week internship that I completed in the Human
+Resource Department of \textbf{\Organization} from \StartDate{} to \EndDate, in
+partial fulfilment of the requirements of the Bachelor of Science in Human
+Resource Management at the University of Kotli, Azad Jammu and Kashmir. The
+internship was concerned with HR analytics and workforce planning, that is,
+with the systematic use of data about employees to describe the workforce,
+explain patterns such as turnover and absenteeism, and support decisions
+about the number and kind of employees the organization will need in the
+future. This area has grown rapidly in importance as organizations seek to
+base their people decisions on evidence rather than on intuition alone.
+
+During the internship I collected and cleaned data from the department's
+records, analysed the profile of the workforce, calculated and interpreted
+measures of turnover, absenteeism and recruitment, developed a simple HR
+dashboard in Microsoft Excel, and assisted in a workforce planning exercise
+for selected departments. The report describes the organization and its HR
+function, explains these activities and the analytical methods used,
+evaluates my contribution, and reflects on the knowledge and skills I
+gained. It concludes with a critical analysis of the use of HR data in the
+organization and with recommendations for building a stronger capability in
+evidence-based human resource management.
+
+\chapter*{Acknowledgment}
+\addcontentsline{toc}{chapter}{Acknowledgment}
+All praise is due to Almighty Allah, who gave me the strength and opportunity
+to complete this internship and this report.
+
+I am sincerely grateful to \textbf{\OrgSupervisor}, \OrgSupervisorDesig{} at
+\Organization, for allowing me to work in the Human Resource Department, for
+giving me access to the information needed for my analytical work under
+appropriate safeguards, and for the guidance provided throughout. I also
+thank the staff of the department and the heads of other departments who
+answered my questions and discussed my findings with me.
+
+I acknowledge with thanks the guidance of my supervisor \textbf{\Supervisor}
+and the teaching of the faculty of the \Department, University of Kotli.
+Finally, I thank my parents and family for their support and prayers.
+
+\vspace{1.5cm}
+\begin{flushright}\textbf{\StudentName}\end{flushright}
+
+\clearpage
+\tableofcontents
+\clearpage
+\listoftables
+\clearpage
+\listoffigures
+\clearpage
+\pagenumbering{arabic}
+
+% =================================================================
+\chapter{Introduction}
+\section{Background}
+Human resource decisions have traditionally been made on the basis of
+experience and judgement. While these remain essential, organizations
+increasingly recognize that the data they already hold about their employees,
+such as records of appointments, departures, attendance, leave, training and
+performance, can provide valuable evidence for management decisions. HR
+analytics may be defined as the systematic collection, analysis and
+interpretation of such data in order to understand workforce issues and
+improve organizational outcomes. It ranges from simple descriptive measures,
+such as headcount and turnover rates, to more advanced techniques that seek
+to explain or predict employee behaviour.
+
+Workforce planning is one of the most important applications of HR analytics.
+It is the process of analysing the current workforce, forecasting the
+organization's future requirements for employees, estimating the employees
+who will be available, and planning actions to close any gap between the two.
+Without such planning, organizations tend to recruit reactively, often under
+pressure and at higher cost, and may find themselves short of critical skills
+when they are most needed.
+
+I completed my internship in the \textbf{Human Resource Department of
+\Organization} as an \textbf{HR Intern} in HR analytics and workforce
+planning from \textbf{\StartDate{} to \EndDate}. The assignment gave me an
+opportunity to apply the quantitative and analytical methods studied during my
+degree to real HR questions.
+
+\section{Objectives of the Internship}
+\subsection{Objectives}
+The first objective of the internship was to understand what data the
+organization holds about its workforce, how it is recorded and how far it is
+suitable for analysis. The second objective was to calculate and interpret
+key HR metrics, including measures of workforce composition, turnover,
+absenteeism and recruitment. The third objective was to support the
+organization in planning its future workforce requirements by applying the
+principles of workforce planning to selected departments.
+
+\subsection{Goals}
+My personal goals were to develop practical competence in the preparation and
+analysis of HR data using Microsoft Excel, including the use of formulas,
+pivot tables and charts; to learn how to present quantitative findings
+clearly to managers who are not specialists in analysis; and to understand the
+ethical obligations involved in handling employee data. I also aimed to
+improve my ability to relate numerical findings to the practical realities of
+the organization.
+
+\section{Scope of the Report}
+The report covers the eight weeks of the internship and is limited to the
+analytical and planning activities of the HR Department. All employee data
+used in the analysis was confidential; it was handled in accordance with the
+department's instructions, and the report presents only aggregate findings
+described in general terms. Actual figures, where they would reveal sensitive
+information about the organization, have been omitted or replaced by
+placeholders to be confirmed.
+
+\section{Methodology}
+The report is based on primary data drawn from the organization's HR records,
+which I collected, cleaned and analysed during the internship; on discussions
+with HR staff and department heads, who helped me interpret the data and
+validated the findings; and on observation of how HR information is recorded
+and used. Analysis was carried out in Microsoft Excel using descriptive
+statistics, ratios and trend analysis. Secondary sources included textbooks
+and academic literature on HR analytics, workforce planning and employee
+turnover.
+
+\section{Organization of the Report}
+Chapter~2 introduces the organization and the place of HR information within
+its HR function. Chapter~3 describes my position and the internship plan.
+Chapter~4 presents the analytical activities undertaken. Chapter~5 evaluates
+my contribution. Chapter~6 discusses the skills acquired and relates them to
+theory. Chapter~7 provides a critical analysis and recommendations, and
+Chapter~8 concludes the report.
+
+% =================================================================
+\chapter{Organization Overview}
+\section{Introduction to the Organization}
+\Organization{} is located at \OrgLocation. [An account of the organization's
+history, main activities, sector and approximate size of its workforce should
+be inserted here once confirmed from the internship certificate and official
+sources.] The organization employs permanent and contractual staff across
+several departments, and its workforce has grown and changed over recent
+years, which makes an understanding of workforce trends particularly
+relevant to its management.
+
+\section{Vision and Mission}
+[The official vision and mission statements of the organization should be
+inserted here.] In general terms, the organization aims to deliver its
+services efficiently and to grow sustainably. Sustainable growth requires the
+right number of people with the right skills in the right positions, which is
+precisely the concern of workforce planning.
+
+\section{Organizational Structure}
+The organization follows a functional structure in which department heads
+report to the head of the organization. The HR Department maintains the
+organization's employee records and therefore holds most of the data required
+for HR analytics, while department heads possess the operational knowledge
+needed to interpret it. The main units are summarized in
+Table~\ref{tab:sr-structure}.
+
+\begin{table}[H]
+\centering
+\caption{Main organizational units and their responsibilities}
+\label{tab:sr-structure}
+\small
+\begin{tabularx}{\linewidth}{|p{4.2cm}|X|}
+\hline
+\textbf{Unit} & \textbf{Main responsibility} \\ \hline
+Head of Organization & Strategic direction and approval of workforce budgets
+and plans. \\ \hline
+Human Resource Department & Employee records, recruitment, attendance,
+training and HR reporting. \\ \hline
+Finance & Budgets, payroll and the cost of the workforce. \\ \hline
+Administration & Office management and support services. \\ \hline
+Operational Departments & Delivery of core services; department heads
+forecast their staffing needs. \\ \hline
+\end{tabularx}
+\end{table}
+
+The position of the HR Department in the organization, and my own position
+within it, are shown in Figure~2.1.
+
+\diagram{sr_org}{Position of the Human Resource Department and the internship within the organization}
+
+\section{HR Information in the Organization}
+The HR Department maintains several sets of records about employees:
+personnel files containing appointment and personal details, registers of
+attendance and leave, records of new appointments and departures, training
+records and appraisal forms. These records are kept partly on paper and partly
+in spreadsheets that are maintained for specific purposes, such as payroll
+inputs or leave balances. They are adequate for day-to-day administration,
+but they had not previously been combined or analysed to provide an overall
+picture of the workforce.
+
+As a result, questions that management sometimes asked, such as how many
+employees had left in the previous year, which departments had the highest
+absence, or how many employees would reach retirement age in the coming
+years, could be answered only after considerable manual effort. My internship
+was designed to begin addressing this gap by building a consolidated dataset
+and using it to produce regular HR metrics.
+
+% =================================================================
+\chapter{Internship Position and Department}
+\section{Position}
+I worked as an \textbf{HR Intern} with responsibility for HR analytics and
+workforce planning. My role was to collect and organize HR data, carry out
+analyses requested by my supervisor, prepare reports and a dashboard, and
+assist in workforce planning discussions with department heads. All analyses
+were reviewed by my supervisor before being shared, and access to personal
+data was limited to what was necessary for each task.
+
+\section{Reporting Line}
+I reported to \textbf{\OrgSupervisor}, \OrgSupervisorDesig, who defined the
+questions to be analysed, arranged access to the necessary records and
+reviewed my findings. For the workforce planning exercise I also worked with
+the heads of selected departments, who provided information about their
+current and expected staffing needs and commented on the interpretation of
+the data.
+
+\section{Working Environment}
+The work of the internship was largely desk-based and required sustained
+concentration on detail. At the same time, it involved regular discussion
+with HR staff and managers, since the meaning of data can rarely be
+understood without knowledge of the circumstances in which it was recorded.
+The department was receptive to my work, and the interest shown by managers
+in the findings was a strong source of motivation.
+
+\section{Internship Plan}
+The weekly focus of the internship is presented in
+Table~\ref{tab:sr-plan}.
+
+\begin{table}[H]
+\centering
+\caption{Week-wise plan of the internship}
+\label{tab:sr-plan}
+\small
+\begin{tabularx}{\linewidth}{|c|X|}
+\hline
+\textbf{Week} & \textbf{Focus} \\ \hline
+1 & Orientation to the organization; study of HR records and data
+confidentiality rules. \\ \hline
+2 & Collection of data from personnel files, registers and
+spreadsheets. \\ \hline
+3 & Cleaning and organization of data; workforce profile analysis. \\ \hline
+4 & Analysis of turnover and retention. \\ \hline
+5 & Analysis of absenteeism; start of the HR dashboard. \\ \hline
+6 & Completion of the dashboard; workforce planning with selected
+departments. \\ \hline
+7 & Workforce gap analysis and preparation of recommendations. \\ \hline
+8 & Presentation of findings to the department and handover of the dataset
+and dashboard. \\ \hline
+\end{tabularx}
+\end{table}
+
+Routine data support for the department continued throughout the internship.
+The plan is presented as a timeline in Figure~3.1.
+
+\diagram{sr_gantt}{Timeline of the internship activities}
+
+% =================================================================
+\chapter{Activities and Responsibilities}
+This chapter describes the activities undertaken during the internship. They
+followed the general process of HR analytics shown in Figure~4.1, which begins
+with a clearly defined question and ends with actions agreed with management
+and the monitoring of their results.
+
+\diagram{sr_analytics}{The HR analytics process followed during the internship}
+
+\section{Orientation and Data Confidentiality}
+The first week was devoted to understanding the organization, its HR records
+and the rules governing their use. My supervisor explained the types of
+records held by the department and the purposes for which each was
+maintained, and briefed me on the confidentiality of employee data. It was
+agreed that I would work with the minimum personal information necessary,
+that analyses would be reported only in aggregate, and that no data would be
+copied outside the department's computers. These arrangements reflected the
+ethical principles of data protection, which are particularly important in HR
+analytics because the data concerns identifiable individuals.
+
+\section{Data Collection and Cleaning}
+In the second and third weeks I built a consolidated dataset of the
+workforce. For each employee I recorded, in a coded form, the department,
+position category, grade, type of employment, date of joining, age band,
+gender and, for employees who had left, the date and recorded reason for
+leaving. I also extracted monthly attendance and leave totals by department
+for the previous year. The data came from several sources, including
+personnel files, registers and existing spreadsheets.
+
+The cleaning of the data proved to be one of the most time-consuming and
+instructive parts of the internship. I found inconsistencies in the spelling
+of names and department titles, missing dates, duplicate entries and
+differences between sources. I resolved these by standardizing categories,
+cross-checking doubtful entries with the original documents and with HR
+staff, and recording any remaining uncertainties rather than guessing. This
+experience confirmed a common observation in the literature of analytics:
+that the quality of analysis is limited by the quality of data, and that data
+preparation frequently takes more time than analysis itself.
+
+\section{Workforce Profile Analysis}
+Using the cleaned dataset, I prepared a profile of the workforce. The analysis
+described the distribution of employees by department, position category,
+type of employment, length of service, age band and gender, using pivot tables
+and charts in Microsoft Excel. [The main features of the profile should be
+summarized here according to the actual data, for example the proportion of
+contractual employees, the average length of service, or the concentration of
+employees in particular age bands.]
+
+The profile revealed several features of practical importance. The age
+structure of the workforce, for example, indicated how many employees would
+reach retirement age within the next few years, which has direct implications
+for succession planning. The distribution of length of service showed whether
+the organization retained employees over the long term or relied on a
+continuous inflow of new staff. Such information, though descriptive, provides
+the foundation on which more specific analyses and plans can be built.
+
+\section{Turnover and Retention Analysis}
+In the fourth week I analysed employee turnover. Turnover is commonly measured
+as the number of employees leaving during a period divided by the average
+number employed in that period, expressed as a percentage. I calculated the
+overall turnover rate for the previous year and the rates for individual
+departments and position categories, distinguishing voluntary departures,
+such as resignations, from involuntary departures, such as dismissals and
+the end of contracts. I also calculated the proportion of departures that
+occurred within the first year of service, which is often an indicator of
+problems in recruitment or induction.
+
+[The main findings should be summarized here according to the actual data,
+for example departments with turnover above the average, the share of early
+departures and the most frequently recorded reasons for leaving.] The
+analysis was discussed with my supervisor and with the heads of the
+departments concerned, who were able to suggest explanations for the
+patterns observed, such as the availability of better-paid opportunities
+elsewhere or the demanding nature of certain jobs. This discussion illustrated
+the importance of combining quantitative analysis with the qualitative
+knowledge of managers.
+
+\section{Absenteeism Analysis}
+In the fifth week I analysed absenteeism using the monthly attendance and
+leave data. I calculated the absence rate, defined as the number of working
+days lost through unplanned absence as a percentage of total available working
+days, for the organization as a whole and for each department, and examined
+how absence varied across the months of the year. I distinguished, as far as
+the records allowed, between approved leave, sick leave and unauthorized
+absence.
+
+The analysis identified [departments or months with higher absence], which
+my supervisor considered worth investigating further. I noted that absence
+data must be interpreted carefully, since higher recorded absence in one
+department may reflect more accurate recording rather than more absence, and
+since sick leave should be treated with sensitivity. This reinforced the
+principle that metrics are a starting point for enquiry rather than a basis
+for automatic judgements about employees.
+
+\section{HR Dashboard}
+In the fifth and sixth weeks I developed an HR dashboard in Microsoft Excel
+to present the main metrics in a single, easily understood view. The
+dashboard drew on the consolidated dataset and displayed headcount by
+department and category, joiners and leavers during the period, turnover and
+absence rates, and selected recruitment measures, such as the number of
+vacancies filled and the average time taken to fill them. Charts were used to
+show trends over time and comparisons between departments. The sources of the
+dashboard are illustrated in Figure~4.2.
+
+\diagram{sr_metrics}{Sources of the HR dashboard prepared for management}
+
+I designed the dashboard so that it could be updated by HR staff each month
+by entering new data in the source sheets, and prepared a brief note
+explaining how to do so. The purpose was to ensure that the dashboard would
+continue to be useful after the end of the internship rather than remaining a
+one-time report.
+
+\section{Workforce Planning Exercise}
+In the sixth and seventh weeks I assisted my supervisor in a workforce
+planning exercise for [selected departments]. The exercise followed the cycle
+shown in Figure~4.3. We began by analysing the current workforce of each
+department using the profile and turnover data. The heads of department then
+provided estimates of their future staffing requirements over the coming
+[one to three] years, taking into account expected changes in workload,
+services and technology. I estimated the internal supply of employees by
+projecting the current workforce forward, allowing for expected retirements,
+the end of contracts and departures at the observed turnover rates.
+
+\diagram{sr_wfp}{The workforce planning cycle applied to selected departments}
+
+The comparison of projected demand and supply identified the positions in
+which shortages were likely to arise and those in which the organization might
+have more staff than required. For each gap, I helped to outline possible
+actions, including external recruitment, the training and promotion of
+existing employees, the redeployment of staff between departments, and
+measures to reduce turnover in critical positions. The results were
+summarized in a short report for my supervisor, which emphasized that the
+estimates should be reviewed regularly as circumstances change.
+
+% =================================================================
+\chapter{Contribution and Impact on the Organization}
+This chapter evaluates the contribution of my work to the HR Department of
+\Organization. The main value of HR analytics lies in providing management
+with reliable information that was not previously available, and my
+contributions should be judged in these terms.
+
+\section{A Consolidated and Cleaned Dataset}
+The consolidated dataset brought together information that had been spread
+across several records and corrected many inconsistencies. It provides the
+department with a single, reliable source for answering questions about the
+workforce and for future analyses.
+
+\section{Evidence on Turnover and Absence}
+The turnover and absenteeism analyses gave management, for the first time, a
+quantitative view of where and when employees were leaving or absent. This
+evidence allows attention and resources to be directed towards the
+departments and issues where they are most needed, rather than being spread
+evenly or allocated on the basis of impressions.
+
+\section{A Reusable HR Dashboard}
+The HR dashboard provides management with a regular overview of the
+workforce. Because it can be updated each month by HR staff, it represents a
+lasting improvement in the department's reporting capability rather than a
+one-time contribution.
+
+\section{A Basis for Workforce Planning}
+The workforce planning exercise demonstrated a practical method of
+anticipating staffing needs and identified specific gaps that the
+organization can address in advance. It also provided a model that can be
+extended to other departments.
+
+\section{Summary of Contribution}
+The contributions are summarized in Table~\ref{tab:sr-impact}.
+
+\begin{table}[H]
+\centering
+\caption{Summary of contributions and their impact}
+\label{tab:sr-impact}
+\small
+\begin{tabularx}{\linewidth}{|p{4.4cm}|X|}
+\hline
+\textbf{Contribution} & \textbf{Impact on the organization} \\ \hline
+Consolidated and cleaned dataset & One reliable source of workforce
+information. \\ \hline
+Workforce profile & Understanding of the structure of the workforce and of
+retirement risk. \\ \hline
+Turnover and retention analysis & Identification of departments and
+positions with high turnover. \\ \hline
+Absenteeism analysis & Evidence on absence patterns for further
+investigation. \\ \hline
+HR dashboard & Monthly overview of key HR metrics for management. \\ \hline
+Workforce planning exercise & Early identification of staffing gaps and
+possible actions. \\ \hline
+\end{tabularx}
+\end{table}
+
+% =================================================================
+\chapter{Skills and Experience Gained}
+\section{Professional Competencies}
+The internship developed my competence in the practical application of HR
+analytics. I learned how to identify and collect HR data from different
+sources, how to clean and structure it for analysis, and how to calculate and
+interpret key metrics such as turnover, retention, absence and recruitment
+measures. Through the workforce planning exercise I learned how to combine
+quantitative projections with the judgement of managers to estimate future
+staffing needs. My technical proficiency in Microsoft Excel increased
+substantially, particularly in the use of lookup functions, pivot tables,
+charts and the design of dashboards.
+
+Equally important, I learned how to communicate analytical findings to
+managers. I found that clear charts, simple language and a focus on the
+practical implications of the numbers were far more effective than detailed
+tables, and that findings were more readily accepted when managers had been
+involved in interpreting them.
+
+\section{Personal and Interpersonal Skills}
+The internship strengthened my attention to detail, my patience in dealing
+with imperfect data, and my discipline in documenting my work so that others
+could understand and verify it. Handling employee data reinforced my
+understanding of confidentiality and data ethics. Discussions with department
+heads improved my confidence in professional communication and my ability to
+ask questions that elicit useful information.
+
+\section{Linking HRM Theory with Practice}
+The relationship between the concepts studied during my degree and the
+practices undertaken during the internship is summarized in
+Table~\ref{tab:sr-theory}.
+
+\begin{table}[H]
+\centering
+\caption{HRM concepts and their application during the internship}
+\label{tab:sr-theory}
+\small
+\begin{tabularx}{\linewidth}{|p{4cm}|X|}
+\hline
+\textbf{HRM concept} & \textbf{Application observed or practised} \\ \hline
+HR analytics & Collection, cleaning and analysis of HR data to answer
+management questions. \\ \hline
+HR metrics & Turnover, retention, absence and recruitment measures. \\ \hline
+Human resource information systems & Consolidated dataset and monthly
+dashboard. \\ \hline
+Workforce planning & Demand and supply forecasting and gap analysis. \\ \hline
+Succession planning & Identification of positions affected by
+retirements. \\ \hline
+Evidence-based management & Use of data, combined with managers' knowledge,
+to guide decisions. \\ \hline
+\end{tabularx}
+\end{table}
+
+The comparison showed that even simple descriptive analytics can provide
+valuable insights when an organization has not previously analysed its HR
+data systematically. It also confirmed the view in the literature that the
+main barriers to HR analytics in many organizations are not technical but
+relate to the quality of data and to the habit of using evidence in decisions.
+
+\section{Personal Growth}
+The internship gave me confidence in my ability to apply analytical methods to
+real problems and to make a useful contribution to an organization. It also
+clarified my career interests: I found the combination of data analysis and
+human resource management particularly rewarding, and I intend to develop my
+skills further in HR analytics and information systems.
+
+% =================================================================
+\chapter{Critical Analysis}
+\section{SWOT Analysis of HR Data and Analytics}
+Table~\ref{tab:sr-swot} presents an analysis of the use of HR data in the
+organization.
+
+\begin{table}[H]
+\centering
+\caption{SWOT analysis of HR data and analytics}
+\label{tab:sr-swot}
+\small
+\begin{tabularx}{\linewidth}{|X|X|}
+\hline
+\textbf{Strengths} & \textbf{Weaknesses} \\
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Extensive historical records
+\item Management interest in evidence
+\item Cooperative department heads
+\end{itemize} &
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Data scattered across many records
+\item Inconsistent and incomplete entries
+\item No regular HR reporting before the internship
+\end{itemize} \\ \hline
+\textbf{Opportunities} & \textbf{Threats} \\
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Monthly dashboard as a standard report
+\item Affordable HR software with built-in reports
+\item Workforce planning in all departments
+\end{itemize} &
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Wrong conclusions from poor data
+\item Misuse of metrics to judge individuals
+\item Loss of skills through unplanned retirements
+\end{itemize} \\ \hline
+\end{tabularx}
+\end{table}
+
+The analysis indicates that the organization possesses the raw material for
+effective HR analytics in its extensive records and enjoys the support of
+management, but that the fragmentation and inconsistency of its data limit
+what can be achieved. The most valuable improvements therefore lie in data
+management rather than in advanced analytical techniques.
+
+\section{Problems Faced and Lessons Learned}
+The first and most significant difficulty was the quality of the data, which
+required extensive cleaning before any analysis was possible. I learned to
+allow sufficient time for data preparation, to document every correction and
+to verify doubtful entries against original documents. The lesson was that
+reliable analysis begins with reliable data, and that improving the recording
+of data at its source is more effective than correcting it later.
+
+A second difficulty concerned the interpretation of findings. Some patterns in
+the data, such as higher absence in particular departments, could be
+explained in several ways, and I was initially tempted to draw conclusions
+that were not justified. Discussion with my supervisor and department heads
+taught me to treat metrics as questions to be investigated rather than as
+answers, and to be cautious in presenting findings that might be read as
+criticism of particular managers or employees.
+
+A third difficulty was the uncertainty of forecasts in the workforce planning
+exercise, since future requirements depend on decisions that had not yet been
+made. I learned to present forecasts as ranges based on stated assumptions
+and to emphasize the need for regular review.
+
+\section{Recommendations}
+On the basis of the analysis, several recommendations are made. First, the
+organization should maintain the consolidated dataset as the authoritative
+record of its workforce, with standard categories and clear responsibility
+for keeping it up to date. Second, the HR dashboard should be updated monthly
+and reviewed by management as a standard part of its meetings, so that
+emerging issues are identified early.
+
+Third, the organization should improve the recording of data at its source,
+for example by recording a standard reason for every departure and by
+distinguishing clearly between types of absence. Fourth, the workforce
+planning exercise should be extended to all departments and repeated
+annually as part of the budgeting process. Finally, in the longer term, the
+organization should consider adopting an HR information system with built-in
+reporting, which would reduce manual effort and improve the reliability of HR
+data.
+
+% =================================================================
+\chapter{Conclusion}
+The internship in the Human Resource Department of \Organization{} provided a
+valuable introduction to HR analytics and workforce planning. Over eight weeks
+I collected and cleaned HR data, analysed the profile of the workforce,
+measured turnover and absenteeism, developed a monthly HR dashboard and
+assisted in a workforce planning exercise. These activities showed me how
+evidence drawn from an organization's own records can inform decisions about
+its people, and how the value of such evidence depends on the quality of data
+and on the involvement of managers in its interpretation.
+
+My work contributed to the department through a consolidated dataset, new
+evidence on turnover and absence, a reusable dashboard and a practical model
+for workforce planning. In return, the internship developed my analytical and
+technical skills, my ability to communicate findings and my understanding of
+the ethical handling of employee data. It has confirmed my interest in a
+career that combines human resource management with data analysis.
+
+\section{Future Work}
+Future study could examine the adoption of HR analytics by organizations in
+Azad Jammu and Kashmir and the factors that encourage or hinder it. A further
+area of interest would be the analysis of the causes of employee turnover in
+the region, using data from several organizations to identify common patterns
+and effective retention practices.
+
+% =================================================================
+\chapter*{References}
+\addcontentsline{toc}{chapter}{References}
+\begin{enumerate}[label={[\arabic*]}]
+  \item G.\ Dessler, \textit{Human Resource Management}, 16th ed.\ Pearson, 2020.
+  \item M.\ Armstrong and S.\ Taylor, \textit{Armstrong's Handbook of Human Resource Management Practice}, 15th ed.\ Kogan Page, 2020.
+  \item M.\ R.\ Edwards and K.\ Edwards, \textit{Predictive HR Analytics: Mastering the HR Metric}, 2nd ed.\ Kogan Page, 2019.
+  \item J.\ Fitz-enz and J.\ R.\ Mattox, \textit{Predictive Analytics for Human Resources}. Wiley, 2014.
+  \item J.\ H.\ Marler and J.\ W.\ Boudreau, ``An evidence-based review of HR analytics,'' \textit{The International Journal of Human Resource Management}, vol.\ 28, no.\ 1, pp.\ 3-26, 2017.
+  \item [Internship certificate issued by \Organization, to be added when received.]
+\end{enumerate}
+
+\CertificateAppendix{certificate.png}
+\end{document}
