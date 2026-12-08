@@ -280,14 +280,14 @@ SPECS = {
     ], "HR Policy\nCycle"]),
     "bm_gantt": ("gantt", [[
         ("Orientation and HR procedures", 1, 1),
-        ("Job analysis and job descriptions", 2, 3),
-        ("Recruitment and screening", 3, 5),
-        ("Interview coordination", 4, 5),
-        ("Onboarding support", 5, 6),
-        ("HR policy documentation", 6, 7),
-        ("Final report and handover", 8, 8),
-        ("Personnel records and filing", 1, 8),
-    ], 8, ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7', 'Week 8']]),
+        ("Job analysis and job descriptions", 2, 5),
+        ("Recruitment and screening", 4, 8),
+        ("Interview coordination", 6, 8),
+        ("Onboarding support", 7, 9),
+        ("HR policy documentation", 9, 11),
+        ("Final report and handover", 12, 12),
+        ("Personnel records and filing", 1, 12),
+    ], 12, ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8', 'W9', 'W10', 'W11', 'W12']]),
     "bq_org": ("tree", [(
         "Head of Organization", [
             ("Head of Human Resources", [
@@ -324,13 +324,13 @@ SPECS = {
     ]], {"per_row": 3}),
     "bq_gantt": ("gantt", [[
         ("Orientation and HR procedures", 1, 1),
-        ("Training needs assessment", 2, 3),
-        ("Training session support", 3, 5),
-        ("Performance appraisal records", 4, 6),
-        ("Employee engagement survey", 6, 7),
-        ("Final report and handover", 8, 8),
-        ("Training records and filing", 1, 8),
-    ], 8, ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7', 'Week 8']]),
+        ("Training needs assessment", 2, 4),
+        ("Training session support", 3, 7),
+        ("Performance appraisal records", 5, 9),
+        ("Employee engagement survey", 8, 10),
+        ("Final report and handover", 11, 11),
+        ("Training records and filing", 1, 11),
+    ], 11, ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8', 'W9', 'W10', 'W11']]),
     "dt_org": ("tree", [(
         "Head of Organization", [
             ("Head of Human Resources", [
@@ -359,13 +359,13 @@ SPECS = {
     ]], {"bw": 560, "bh": 200}),
     "dt_gantt": ("gantt", [[
         ("Orientation and HR procedures", 1, 1),
-        ("Attendance and leave records", 2, 4),
-        ("Payroll input support", 3, 5),
-        ("Benefits and compliance documents", 5, 6),
-        ("Digital employee database", 6, 7),
-        ("Final report and handover", 8, 8),
-        ("Employee queries and filing", 1, 8),
-    ], 8, ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7', 'Week 8']]),
+        ("Attendance and leave records", 2, 6),
+        ("Payroll input support", 3, 7),
+        ("Benefits and compliance documents", 7, 9),
+        ("Digital employee database", 8, 10),
+        ("Final report and handover", 11, 11),
+        ("Employee queries and filing", 1, 11),
+    ], 11, ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8', 'W9', 'W10', 'W11']]),
 
     # ------------------------------------------------------------ placeholder reports (2)
     "as_org": ("tree", [(
@@ -404,14 +404,14 @@ SPECS = {
     ]], {"bw": 520, "bh": 190}),
     "as_gantt": ("gantt", [[
         ("Orientation and HR policies", 1, 1),
-        ("Grievance register review", 2, 3),
-        ("Disciplinary case documentation", 3, 4),
-        ("Health and safety walk-through", 4, 5),
-        ("Welfare and recognition activities", 5, 6),
-        ("Exit interviews and analysis", 6, 7),
-        ("Final report and handover", 8, 8),
-        ("Employee communication and filing", 1, 8),
-    ], 8, ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7', 'Week 8']]),
+        ("Grievance register review", 2, 4),
+        ("Disciplinary case documentation", 3, 6),
+        ("Health and safety walk-through", 5, 7),
+        ("Welfare and recognition activities", 7, 9),
+        ("Exit interviews and analysis", 8, 10),
+        ("Final report and handover", 11, 11),
+        ("Employee communication and filing", 1, 11),
+    ], 11, ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8', 'W9', 'W10', 'W11']]),
     "sr_org": ("tree", [(
         "Head of Organization", [
             ("Head of Human Resources", [
