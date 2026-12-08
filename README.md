@@ -42,3 +42,5 @@ choose **Update Field → Update entire table**.
 Requires `pip install python-docx pymupdf pillow`. If Microsoft Word is
 installed, the script also lets Word fill in the Table of Contents page
 numbers.
+
+Nazmora Management they must be belong to our this company will be provided the letters till december 2026
