@@ -589,8 +589,7 @@ class Report:
         line("A report submitted in partial fulfilment of the\\\\requirements for the degree of", 13, True, 4)
         line("\\Degree", 13, False, 14)
         for head, val in (("Submitted By", "\\StudentName{} \\RegNo"),
-                          ("Internship Organization", "\\Organization"),
-                          ("Supervised By", "\\Supervisor")):
+                          ("Internship Organization", "\\Organization")):
             line(head, 13, True, 2)
             line(val, 13, False, 14)
         line("", 12, False, 20)
@@ -606,6 +605,10 @@ class Report:
                 ["Internship Period", "\\StartDate{} to \\EndDate{} (\\Duration)"],
                 ["Organizational Supervisor", "\\OrgSupervisor, \\OrgSupervisorDesig"],
                 ["Area of Specialization", self.m.get("Specialization", "Human Resource Management")]]
+        if not self.m.get("OrgSupervisor", "x").strip():
+            rows = [r for r in rows if r[0] != "Organizational Supervisor"]
+        if not self.m.get("OrgLocation", "x").strip():
+            rows = [r for r in rows if r[0] != "Branch / Location"]
         rows = [[self.r(a, bold=True), self.r(b)] for a, b in rows]
         self.grid(rows, [4.6, TEXT_WIDTH_CM - 4.6], header=False)
         self.doc.add_paragraph()
@@ -625,22 +628,15 @@ class Report:
     def plagiarism(self):
         self.front_title("Plagiarism Free Certificate")
         self.para("This is to certify that the undersigned student, \\textbf{\\StudentName{} "
-                  "(Reg. No. \\RegNo)}, has submitted this Internship Report to the "
+                  "(\\RegNo)}, has submitted this Internship Report to the "
                   "\\textbf{\\Department}, \\textbf{University of Kotli, Azad Jammu and Kashmir}.")
         self.para("I declare that this internship report is my original work, prepared on the basis "
-                  "of the internship completed at \\textbf{\\Organization} and under the supervision "
-                  "of \\textbf{\\Supervisor}. I further declare that the similarity index of this "
+                  "of the internship completed at \\textbf{\\Organization}. I further declare that the similarity index of this "
                   "report is \\underline{\\hspace{1cm}}\\%, which is within the acceptable limit "
                   "(less than 20\\%) as prescribed by HEC.")
         t = self.grid([[self.r("Student", bold=True), self.r("\\StudentName"),
                         self.r("Signature", bold=True), []]], [3.0, 5.2, 2.6, 3.4], header=False)
         t.rows[0].height = Cm(1.3)
-        p = self.front_title("Supervisor Details", page_break=False, size=16)
-        p.paragraph_format.space_before = Pt(18)
-        t = self.grid([[self.r("Name of Supervisor:", bold=True), self.r("\\Supervisor")],
-                       [self.r("Designation:", bold=True), self.r("\\SupervisorDesig")],
-                       [self.r("Signature:", bold=True), []]], [4.6, TEXT_WIDTH_CM - 4.6], header=False)
-        t.rows[2].height = Cm(1.3)
         p = self.doc.add_paragraph()
         p.paragraph_format.space_before = Pt(18)
         add_runs(p, [("Date: ", True, False, False), ("_" * 22, False, False, False)])

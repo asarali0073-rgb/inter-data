@@ -4,30 +4,30 @@
 \graphicspath{{../_template/}{./}}
 
 % ======================= Report details =========================
-% PLACEHOLDER REPORT: no certificate received yet. Replace every item in
-% [square brackets] with the details on the certificate, then adjust the
-% chapter text to the actual work. Also fill "XXXXX" / "Supervisor Name".
-\newcommand{\ReportTitle}{Internship Report at [Organization Name]\\ (HR Analytics and Workforce Planning)}
-\newcommand{\Organization}{[Organization Name]}
-\newcommand{\OrgShort}{[Organization]}
-\newcommand{\OrgLocation}{[Organization Address]}
-\newcommand{\OrgDepartment}{Human Resource Department (HR Analytics)}
-\newcommand{\Position}{HR Intern (HR Analytics and Workforce Planning)}
-\newcommand{\StartDate}{[Start Date]}
-\newcommand{\EndDate}{[End Date]}
-\newcommand{\Duration}{8 weeks}
-\newcommand{\OrgSupervisor}{[Supervisor Name]}
-\newcommand{\OrgSupervisorDesig}{[Supervisor Designation]}
+% Written from the role in the Jubilee General experience letter.
+% When the signed letter arrives, fill the items still in [square brackets]
+% attach the letter.
+\newcommand{\ReportTitle}{Internship Report at Jubilee General Insurance\\ (Payroll and Compensation)}
+\newcommand{\Organization}{Jubilee General Insurance Company Limited}
+\newcommand{\OrgShort}{Jubilee General}
+\newcommand{\OrgLocation}{}
+\newcommand{\OrgDepartment}{Human Resource Department (Payroll and Compensation)}
+\newcommand{\Position}{Payroll and Compensation Assistant (Intern)}
+\newcommand{\StartDate}{15 June 2026}
+\newcommand{\EndDate}{1 August 2026}
+\newcommand{\Duration}{7 weeks}
+\newcommand{\OrgSupervisor}{}
+\newcommand{\OrgSupervisorDesig}{}
 \newcommand{\Session}{2022-2026}
 \newcommand{\Degree}{Bachelor of Science in Human Resource Management}
-\newcommand{\Department}{Department of Management Sciences}
+\newcommand{\Department}{Department of Public Administration}
 \newcommand{\Faculty}{Faculty of Management Sciences}
 \newcommand{\StudentName}{Sarkhan Riaz}
-\newcommand{\FatherName}{[Father Name]}
-\newcommand{\RegNo}{2022-UOK-XXXXX}
-\newcommand{\StudentEmail}{email@example.com}
+\newcommand{\FatherName}{_______________}
+\newcommand{\RegNo}{Roll No. 04}
+\newcommand{\StudentEmail}{sarkhanriaz528@gmail.com}
 \newcommand{\Supervisor}{Supervisor Name}
-\newcommand{\SupervisorDesig}{Lecturer, Department of Management Sciences}
+\newcommand{\SupervisorDesig}{Lecturer, Department of Public Administration}
 \newcommand{\SubmissionDate}{December 2026}
 % ================================================================
 
@@ -39,42 +39,38 @@
 
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
-This report presents the eight-week internship that I completed in the Human
-Resource Department of \textbf{\Organization} from \StartDate{} to \EndDate, in
-partial fulfilment of the requirements of the Bachelor of Science in Human
-Resource Management at the University of Kotli, Azad Jammu and Kashmir. The
-internship was concerned with HR analytics and workforce planning, that is,
-with the systematic use of data about employees to describe the workforce,
-explain patterns such as turnover and absenteeism, and support decisions
-about the number and kind of employees the organization will need in the
-future. This area has grown rapidly in importance as organizations seek to
-base their people decisions on evidence rather than on intuition alone.
+This report presents the internship that I completed as a Payroll and
+Compensation Assistant (Intern) in the Human Resource Department of
+\textbf{\Organization} from \StartDate{} to \EndDate, in partial fulfilment of
+the requirements of my degree at the University of Kotli, Azad Jammu and
+Kashmir. Jubilee General is one of the established general insurance
+companies of Pakistan, and like any service organization it depends on paying
+its employees accurately, on time and in line with its compensation policy and
+the law.
 
-During the internship I collected and cleaned data from the department's
-records, analysed the profile of the workforce, calculated and interpreted
-measures of turnover, absenteeism and recruitment, developed a simple HR
-dashboard in Microsoft Excel, and assisted in a workforce planning exercise
-for selected departments. The report describes the organization and its HR
-function, explains these activities and the analytical methods used,
-evaluates my contribution, and reflects on the knowledge and skills I
-gained. It concludes with a critical analysis of the use of HR data in the
-organization and with recommendations for building a stronger capability in
-evidence-based human resource management.
+During the internship I collected and checked attendance and leave data for
+the monthly payroll, helped prepare salary sheets with allowances and
+deductions, cross-checked payroll entries against approved records, maintained
+payroll and compensation records, prepared short payroll summaries for the
+team and helped answer routine salary queries from staff. The report describes
+the organization and its HR function, explains the payroll process and the
+structure of compensation, describes my activities, evaluates my contribution
+and reflects on the skills I gained. It ends with a critical analysis of the
+payroll function and recommendations for making it faster and more reliable.
 
 \chapter*{Acknowledgment}
 \addcontentsline{toc}{chapter}{Acknowledgment}
 All praise is due to Almighty Allah, who gave me the strength and opportunity
 to complete this internship and this report.
 
-I am sincerely grateful to \textbf{\OrgSupervisor}, \OrgSupervisorDesig{} at
-\Organization, for allowing me to work in the Human Resource Department, for
-giving me access to the information needed for my analytical work under
-appropriate safeguards, and for the guidance provided throughout. I also
-thank the staff of the department and the heads of other departments who
-answered my questions and discussed my findings with me.
+I am sincerely grateful to the management of
+\Organization{} for allowing me to work with the payroll and compensation team,
+for trusting me with confidential salary information under proper safeguards,
+and for the guidance given throughout. I also thank the staff of the Human
+Resource and Finance departments, who patiently explained their procedures and
+answered my questions.
 
-I acknowledge with thanks the guidance of my supervisor \textbf{\Supervisor}
-and the teaching of the faculty of the \Department, University of Kotli.
+I acknowledge with thanks the teaching of the faculty of the \Department, University of Kotli.
 Finally, I thank my parents and family for their support and prayers.
 
 \vspace{1.5cm}
@@ -92,101 +88,90 @@ Finally, I thank my parents and family for their support and prayers.
 % =================================================================
 \chapter{Introduction}
 \section{Background}
-Human resource decisions have traditionally been made on the basis of
-experience and judgement. While these remain essential, organizations
-increasingly recognize that the data they already hold about their employees,
-such as records of appointments, departures, attendance, leave, training and
-performance, can provide valuable evidence for management decisions. HR
-analytics may be defined as the systematic collection, analysis and
-interpretation of such data in order to understand workforce issues and
-improve organizational outcomes. It ranges from simple descriptive measures,
-such as headcount and turnover rates, to more advanced techniques that seek
-to explain or predict employee behaviour.
+Compensation is one of the most important parts of the employment
+relationship. For employees, the salary they receive each month is the most
+visible sign of how the organization values their work. For the organization,
+employee pay is usually one of the largest items of cost. Payroll is the
+process that turns the compensation policy into actual payments: it records
+who worked and for how long, calculates what each employee has earned, makes
+the deductions required by law and by the employee's own commitments, and pays
+the net amount on time.
 
-Workforce planning is one of the most important applications of HR analytics.
-It is the process of analysing the current workforce, forecasting the
-organization's future requirements for employees, estimating the employees
-who will be available, and planning actions to close any gap between the two.
-Without such planning, organizations tend to recruit reactively, often under
-pressure and at higher cost, and may find themselves short of critical skills
-when they are most needed.
+Because payroll affects every employee every month, even small errors are
+noticed quickly and can damage trust. Payroll must also follow tax and social
+security rules, so mistakes can create legal and financial risks. For these
+reasons, payroll work demands accuracy, confidentiality and careful checking,
+which are also qualities that any HR professional needs.
 
 I completed my internship in the \textbf{Human Resource Department of
-\Organization} as an \textbf{HR Intern} in HR analytics and workforce
-planning from \textbf{\StartDate{} to \EndDate}. The assignment gave me an
-opportunity to apply the quantitative and analytical methods studied during my
-degree to real HR questions.
+\Organization} as a \textbf{Payroll and Compensation Assistant (Intern)} from
+\textbf{\StartDate{} to \EndDate}. The internship gave me an opportunity to see
+how the compensation concepts studied in my degree are applied in a large
+insurance company.
 
 \section{Objectives of the Internship}
 \subsection{Objectives}
-The first objective of the internship was to understand what data the
-organization holds about its workforce, how it is recorded and how far it is
-suitable for analysis. The second objective was to calculate and interpret
-key HR metrics, including measures of workforce composition, turnover,
-absenteeism and recruitment. The third objective was to support the
-organization in planning its future workforce requirements by applying the
-principles of workforce planning to selected departments.
+The first objective of the internship was to understand how the monthly payroll
+of the organization is prepared, from the collection of attendance and leave
+data to the payment of salaries and the keeping of records. The second
+objective was to understand the structure of employee compensation, including
+basic pay, allowances, variable pay and benefits. The third objective was to
+contribute to the accuracy of the payroll by checking data and entries under
+supervision.
 
 \subsection{Goals}
-My personal goals were to develop practical competence in the preparation and
-analysis of HR data using Microsoft Excel, including the use of formulas,
-pivot tables and charts; to learn how to present quantitative findings
-clearly to managers who are not specialists in analysis; and to understand the
-ethical obligations involved in handling employee data. I also aimed to
-improve my ability to relate numerical findings to the practical realities of
-the organization.
+My personal goals were to develop practical skill in working with salary
+sheets and payroll data in Microsoft Excel, to learn the common deductions made
+from salaries in Pakistan, to improve my attention to detail, and to learn how
+to handle confidential information and staff queries in a professional way.
 
 \section{Scope of the Report}
-The report covers the eight weeks of the internship and is limited to the
-analytical and planning activities of the HR Department. All employee data
-used in the analysis was confidential; it was handled in accordance with the
-department's instructions, and the report presents only aggregate findings
-described in general terms. Actual figures, where they would reveal sensitive
-information about the organization, have been omitted or replaced by
-placeholders to be confirmed.
+The report covers the period of the internship and is limited to the payroll
+and compensation work of the Human Resource Department. Salary information is
+confidential, so the report describes procedures and findings in general terms
+and does not show the pay of any employee or any internal figures of the
+organization.
 
 \section{Methodology}
-The report is based on primary data drawn from the organization's HR records,
-which I collected, cleaned and analysed during the internship; on discussions
-with HR staff and department heads, who helped me interpret the data and
-validated the findings; and on observation of how HR information is recorded
-and used. Analysis was carried out in Microsoft Excel using descriptive
-statistics, ratios and trend analysis. Secondary sources included textbooks
-and academic literature on HR analytics, workforce planning and employee
-turnover.
+The report is based on my own work and observation during the internship, on
+explanations given by my supervisor and other staff of the HR and Finance
+departments, and on the forms and procedures used in the payroll process.
+Secondary sources included textbooks on human resource management and
+compensation, and publicly available information about the organization.
 
 \section{Organization of the Report}
-Chapter~2 introduces the organization and the place of HR information within
-its HR function. Chapter~3 describes my position and the internship plan.
-Chapter~4 presents the analytical activities undertaken. Chapter~5 evaluates
-my contribution. Chapter~6 discusses the skills acquired and relates them to
-theory. Chapter~7 provides a critical analysis and recommendations, and
-Chapter~8 concludes the report.
+Chapter~2 introduces the organization and its HR function. Chapter~3 describes
+my position and the internship plan. Chapter~4 presents the activities I
+carried out. Chapter~5 evaluates my contribution. Chapter~6 discusses the
+skills I gained and relates them to theory. Chapter~7 gives a critical analysis
+and recommendations, and Chapter~8 concludes the report.
 
 % =================================================================
 \chapter{Organization Overview}
 \section{Introduction to the Organization}
-\Organization{} is located at \OrgLocation. [An account of the organization's
-history, main activities, sector and approximate size of its workforce should
-be inserted here once confirmed from the internship certificate and official
-sources.] The organization employs permanent and contractual staff across
-several departments, and its workforce has grown and changed over recent
-years, which makes an understanding of workforce trends particularly
-relevant to its management.
+\Organization{} is a general (non-life) insurance company in Pakistan and is
+listed on the Pakistan Stock Exchange. It is part of the Jubilee group of
+insurance companies, which is associated with the Aga Khan Fund for Economic
+Development. The company has operated in Pakistan for several decades and
+serves individuals, businesses and institutions through a network of branches
+in major cities.
+
+The company offers protection against loss or damage to property and other
+assets. Its main lines of business include motor insurance, fire and property
+insurance, marine cargo insurance, engineering insurance, health insurance and
+travel insurance. It also offers takaful (Shariah-compliant insurance)
+products through a separate window takaful operation.
 
 \section{Vision and Mission}
-[The official vision and mission statements of the organization should be
-inserted here.] In general terms, the organization aims to deliver its
-services efficiently and to grow sustainably. Sustainable growth requires the
-right number of people with the right skills in the right positions, which is
-precisely the concern of workforce planning.
+In general terms, the company aims to be a trusted provider of insurance
+solutions, to settle claims fairly and promptly, and to create value for its
+customers, employees and shareholders. Its ability to do so depends heavily on
+its people: underwriters, claims staff, sales teams and support staff. Fair and
+reliable pay is therefore an important part of keeping a motivated workforce.
 
 \section{Organizational Structure}
-The organization follows a functional structure in which department heads
-report to the head of the organization. The HR Department maintains the
-organization's employee records and therefore holds most of the data required
-for HR analytics, while department heads possess the operational knowledge
-needed to interpret it. The main units are summarized in
+The company is organized into business and support departments under its
+senior management. The main units relevant to my internship are summarized in
 Table~\ref{tab:sr-structure}.
 
 \begin{table}[H]
@@ -197,64 +182,60 @@ Table~\ref{tab:sr-structure}.
 \begin{tabularx}{\linewidth}{|p{4.2cm}|X|}
 \hline
 \textbf{Unit} & \textbf{Main responsibility} \\ \hline
-Head of Organization & Strategic direction and approval of workforce budgets
-and plans. \\ \hline
-Human Resource Department & Employee records, recruitment, attendance,
-training and HR reporting. \\ \hline
-Finance & Budgets, payroll and the cost of the workforce. \\ \hline
-Administration & Office management and support services. \\ \hline
-Operational Departments & Delivery of core services; department heads
-forecast their staffing needs. \\ \hline
+Senior Management & Strategy, approval of budgets and of the compensation
+policy. \\ \hline
+Human Resource Department & Recruitment, employee records, payroll inputs,
+compensation and benefits, training. \\ \hline
+Finance and Accounts & Salary payments through banks, tax deposits, accounting
+of salary costs. \\ \hline
+Underwriting & Assessing risks and issuing insurance policies. \\ \hline
+Claims & Assessing and settling customers' claims. \\ \hline
+Sales and Branches & Selling policies and serving customers. \\ \hline
 \end{tabularx}
 \end{table}
 
-The position of the HR Department in the organization, and my own position
-within it, are shown in Figure~2.1.
+The position of the payroll team within the HR Department, and my own
+position, are shown in Figure~2.1.
 
-\diagram{sr_org}{Position of the Human Resource Department and the internship within the organization}
+\diagram{sr_org}{Position of the payroll and compensation team and the internship within the organization}
 
-\section{HR Information in the Organization}
-The HR Department maintains several sets of records about employees:
-personnel files containing appointment and personal details, registers of
-attendance and leave, records of new appointments and departures, training
-records and appraisal forms. These records are kept partly on paper and partly
-in spreadsheets that are maintained for specific purposes, such as payroll
-inputs or leave balances. They are adequate for day-to-day administration,
-but they had not previously been combined or analysed to provide an overall
-picture of the workforce.
+\section{Payroll and Compensation in the Organization}
+In the company, the Human Resource Department is responsible for the inputs to
+the payroll: new appointments, departures, promotions, changes in salary,
+attendance and leave. The Finance Department is responsible for the actual
+payment of salaries through banks and for depositing tax and other deductions
+with the relevant authorities. Close coordination between the two departments
+is therefore essential every month.
 
-As a result, questions that management sometimes asked, such as how many
-employees had left in the previous year, which departments had the highest
-absence, or how many employees would reach retirement age in the coming
-years, could be answered only after considerable manual effort. My internship
-was designed to begin addressing this gap by building a consolidated dataset
-and using it to produce regular HR metrics.
+Salaries are paid monthly. Each employee's pay is made up of a basic salary,
+allowances set by the compensation policy and, where relevant, variable
+payments such as overtime or incentives. Deductions are made for income tax,
+employee contributions such as the provident fund and EOBI (Employees'
+Old-Age Benefits Institution), and any loans or advances. The payroll team
+also keeps the records that support these payments.
 
 % =================================================================
 \chapter{Internship Position and Department}
 \section{Position}
-I worked as an \textbf{HR Intern} with responsibility for HR analytics and
-workforce planning. My role was to collect and organize HR data, carry out
-analyses requested by my supervisor, prepare reports and a dashboard, and
-assist in workforce planning discussions with department heads. All analyses
-were reviewed by my supervisor before being shared, and access to personal
-data was limited to what was necessary for each task.
+I worked as a \textbf{Payroll and Compensation Assistant (Intern)} in the
+Human Resource Department. My role was to support the payroll team in
+collecting and checking payroll inputs, preparing salary sheets, keeping
+payroll records and answering routine staff queries. All of my work was
+checked by my supervisor before it was used, and I worked only with the
+information needed for each task.
 
 \section{Reporting Line}
-I reported to \textbf{\OrgSupervisor}, \OrgSupervisorDesig, who defined the
-questions to be analysed, arranged access to the necessary records and
-reviewed my findings. For the workforce planning exercise I also worked with
-the heads of selected departments, who provided information about their
-current and expected staffing needs and commented on the interpretation of
-the data.
+I reported to the head of the payroll and compensation team, who assigned my
+tasks, explained the payroll procedures and reviewed my work. I also worked
+with other members of the HR team and, for questions about payments and
+deductions, with staff of the Finance Department.
 
 \section{Working Environment}
-The work of the internship was largely desk-based and required sustained
-concentration on detail. At the same time, it involved regular discussion
-with HR staff and managers, since the meaning of data can rarely be
-understood without knowledge of the circumstances in which it was recorded.
-The department was receptive to my work, and the interest shown by managers
-in the findings was a strong source of motivation.
+The office worked to fixed monthly deadlines, since salaries must be paid on
+the same date every month. The work was desk-based and required concentration
+and accuracy, especially in the days before the payroll was closed. The staff
+were helpful, and the importance of the work gave me a strong sense of
+responsibility.
 
 \section{Internship Plan}
 The weekly focus of the internship is presented in
@@ -268,191 +249,155 @@ Table~\ref{tab:sr-plan}.
 \begin{tabularx}{\linewidth}{|c|X|}
 \hline
 \textbf{Week} & \textbf{Focus} \\ \hline
-1 & Orientation to the organization; study of HR records and data
-confidentiality rules. \\ \hline
-2 & Collection of data from personnel files, registers and
-spreadsheets. \\ \hline
-3 & Cleaning and organization of data; workforce profile analysis. \\ \hline
-4 & Analysis of turnover and retention. \\ \hline
-5 & Analysis of absenteeism; start of the HR dashboard. \\ \hline
-6 & Completion of the dashboard; workforce planning with selected
-departments. \\ \hline
-7 & Workforce gap analysis and preparation of recommendations. \\ \hline
-8 & Presentation of findings to the department and handover of the dataset
-and dashboard. \\ \hline
+1 & Orientation to the organization, the HR Department and the rules on
+confidentiality of salary information. \\ \hline
+2 & Study of the compensation structure and of the payroll calendar. \\ \hline
+3 & Collection and checking of attendance and leave data for the
+payroll. \\ \hline
+4 & Preparation of salary sheets with allowances and deductions. \\ \hline
+5 & Cross-checking of payroll entries against approved records. \\ \hline
+6 & Updating of payroll and compensation records and files. \\ \hline
+7 & Preparation of payroll summaries, support with staff queries, review
+of my work with the supervisor and handover. \\ \hline
 \end{tabularx}
 \end{table}
 
-Routine data support for the department continued throughout the internship.
-The plan is presented as a timeline in Figure~3.1.
+Support with routine payroll queries continued throughout the internship. The
+plan is presented as a timeline in Figure~3.1.
 
 \diagram{sr_gantt}{Timeline of the internship activities}
 
 % =================================================================
 \chapter{Activities and Responsibilities}
-This chapter describes the activities undertaken during the internship. They
-followed the general process of HR analytics shown in Figure~4.1, which begins
-with a clearly defined question and ends with actions agreed with management
-and the monitoring of their results.
+This chapter describes the activities I carried out during the internship.
+Most of them were parts of the monthly payroll process shown in Figure~4.1,
+which begins with the collection of data and ends with payment and record
+keeping.
 
-\diagram{sr_analytics}{The HR analytics process followed during the internship}
+\diagram{sr_payroll}{The monthly payroll process followed in the organization}
 
-\section{Orientation and Data Confidentiality}
-The first week was devoted to understanding the organization, its HR records
-and the rules governing their use. My supervisor explained the types of
-records held by the department and the purposes for which each was
-maintained, and briefed me on the confidentiality of employee data. It was
-agreed that I would work with the minimum personal information necessary,
-that analyses would be reported only in aggregate, and that no data would be
-copied outside the department's computers. These arrangements reflected the
-ethical principles of data protection, which are particularly important in HR
-analytics because the data concerns identifiable individuals.
+\section{Orientation and Confidentiality}
+In the first week my supervisor introduced me to the HR Department, the
+payroll calendar and the main documents used in the payroll. Salary
+information is among the most sensitive information an organization holds, so
+I was briefed on the rules for handling it. I was told not to discuss any
+employee's pay, not to copy payroll files outside the office computers and to
+keep printed sheets secure. Following these rules was a basic condition of my
+work throughout the internship.
 
-\section{Data Collection and Cleaning}
-In the second and third weeks I built a consolidated dataset of the
-workforce. For each employee I recorded, in a coded form, the department,
-position category, grade, type of employment, date of joining, age band,
-gender and, for employees who had left, the date and recorded reason for
-leaving. I also extracted monthly attendance and leave totals by department
-for the previous year. The data came from several sources, including
-personnel files, registers and existing spreadsheets.
+\section{Understanding the Compensation Structure}
+In the second week I studied the structure of employee compensation. As
+shown in Figure~4.2, an employee's total compensation is made up of several
+parts. The basic salary depends on the employee's grade and position.
+Allowances, such as house rent, conveyance, utilities and medical allowances,
+are usually set by policy, often as a percentage of basic salary or as fixed
+amounts by grade. Variable pay includes overtime and incentives for meeting
+targets, which are especially important for sales staff in an insurance
+company. Benefits include contributions to the provident fund, gratuity and
+group insurance cover.
 
-The cleaning of the data proved to be one of the most time-consuming and
-instructive parts of the internship. I found inconsistencies in the spelling
-of names and department titles, missing dates, duplicate entries and
-differences between sources. I resolved these by standardizing categories,
-cross-checking doubtful entries with the original documents and with HR
-staff, and recording any remaining uncertainties rather than guessing. This
-experience confirmed a common observation in the literature of analytics:
-that the quality of analysis is limited by the quality of data, and that data
-preparation frequently takes more time than analysis itself.
+\diagram{sr_comp}{The components of total compensation}
 
-\section{Workforce Profile Analysis}
-Using the cleaned dataset, I prepared a profile of the workforce. The analysis
-described the distribution of employees by department, position category,
-type of employment, length of service, age band and gender, using pivot tables
-and charts in Microsoft Excel. [The main features of the profile should be
-summarized here according to the actual data, for example the proportion of
-contractual employees, the average length of service, or the concentration of
-employees in particular age bands.]
+Understanding this structure helped me see why two employees in the same
+position can receive different amounts, for example because of differences in
+allowances, overtime or deductions, and why every change must be supported by
+an approved document.
 
-The profile revealed several features of practical importance. The age
-structure of the workforce, for example, indicated how many employees would
-reach retirement age within the next few years, which has direct implications
-for succession planning. The distribution of length of service showed whether
-the organization retained employees over the long term or relied on a
-continuous inflow of new staff. Such information, though descriptive, provides
-the foundation on which more specific analyses and plans can be built.
+\section{Attendance and Leave Data for the Payroll}
+In the third week I collected and checked attendance and leave data for the
+monthly payroll. For each employee I compared the attendance record with
+approved leave applications and checked that the type of leave, such as
+casual, sick or annual leave, was correctly recorded and that leave balances
+were updated. Where an absence was not covered by approved leave, I reported
+it to my supervisor so that a decision could be taken before the payroll was
+closed. I also noted joiners and leavers during the month, since their pay is
+calculated only for the days they were employed.
 
-\section{Turnover and Retention Analysis}
-In the fourth week I analysed employee turnover. Turnover is commonly measured
-as the number of employees leaving during a period divided by the average
-number employed in that period, expressed as a percentage. I calculated the
-overall turnover rate for the previous year and the rates for individual
-departments and position categories, distinguishing voluntary departures,
-such as resignations, from involuntary departures, such as dismissals and
-the end of contracts. I also calculated the proportion of departures that
-occurred within the first year of service, which is often an indicator of
-problems in recruitment or induction.
+This work showed me that the payroll is only as accurate as its inputs. A
+missing leave form or a late notice of a joiner can lead to an incorrect
+salary, which then has to be corrected in the following month.
 
-[The main findings should be summarized here according to the actual data,
-for example departments with turnover above the average, the share of early
-departures and the most frequently recorded reasons for leaving.] The
-analysis was discussed with my supervisor and with the heads of the
-departments concerned, who were able to suggest explanations for the
-patterns observed, such as the availability of better-paid opportunities
-elsewhere or the demanding nature of certain jobs. This discussion illustrated
-the importance of combining quantitative analysis with the qualitative
-knowledge of managers.
+\section{Preparation of Salary Sheets}
+In the fourth week I helped prepare salary sheets in Microsoft Excel under
+supervision. For each employee the sheet showed the basic salary, each
+allowance, any variable pay, the gross salary, each deduction and the net
+salary. I used formulas to calculate totals and to apply standard rates, and
+I learned how to treat cases such as employees who joined or left during the
+month, unpaid leave and arrears from a salary revision.
 
-\section{Absenteeism Analysis}
-In the fifth week I analysed absenteeism using the monthly attendance and
-leave data. I calculated the absence rate, defined as the number of working
-days lost through unplanned absence as a percentage of total available working
-days, for the organization as a whole and for each department, and examined
-how absence varied across the months of the year. I distinguished, as far as
-the records allowed, between approved leave, sick leave and unauthorized
-absence.
+I also learned the main deductions made from salaries. Income tax is withheld
+from salaries by the employer under the Income Tax Ordinance, 2001, according
+to the tax slabs in force for the year. Contributions are made to the
+provident fund and to EOBI, and any loans or advances given to the employee
+are recovered in instalments. The calculation of tax was done by the payroll
+system and checked by my supervisor; my role was to make sure that the inputs
+were complete and correct.
 
-The analysis identified [departments or months with higher absence], which
-my supervisor considered worth investigating further. I noted that absence
-data must be interpreted carefully, since higher recorded absence in one
-department may reflect more accurate recording rather than more absence, and
-since sick leave should be treated with sensitivity. This reinforced the
-principle that metrics are a starting point for enquiry rather than a basis
-for automatic judgements about employees.
+\section{Cross-Checking Payroll Entries}
+In the fifth week I cross-checked payroll entries against approved records
+before the payroll was finalized. I compared the salary sheet with the
+previous month and investigated any employee whose net pay had changed. For
+each change I looked for the supporting document, such as a promotion letter,
+an increment approval, an appointment letter or a resignation. Where I could
+not find a supporting document, or where an amount did not match, I reported
+the difference to my supervisor.
 
-\section{HR Dashboard}
-In the fifth and sixth weeks I developed an HR dashboard in Microsoft Excel
-to present the main metrics in a single, easily understood view. The
-dashboard drew on the consolidated dataset and displayed headcount by
-department and category, joiners and leavers during the period, turnover and
-absence rates, and selected recruitment measures, such as the number of
-vacancies filled and the average time taken to fill them. Charts were used to
-show trends over time and comparisons between departments. The sources of the
-dashboard are illustrated in Figure~4.2.
+This comparison with the previous month, sometimes called a variance check, is
+a simple but powerful control. It helped the team identify a small number of
+entries that needed correction before salaries were paid.
 
-\diagram{sr_metrics}{Sources of the HR dashboard prepared for management}
+\section{Payroll and Compensation Records}
+In the sixth week I updated and organized payroll and compensation records.
+These included files of salary revisions, allowance approvals, leave records,
+loan and advance schedules, and copies of monthly salary sheets. I made sure
+that each document was filed in the correct employee or month file and that
+the index of files was up to date. Well-kept records are needed for audits,
+for answering employee queries and for calculating final settlements when an
+employee leaves.
 
-I designed the dashboard so that it could be updated by HR staff each month
-by entering new data in the source sheets, and prepared a brief note
-explaining how to do so. The purpose was to ensure that the dashboard would
-continue to be useful after the end of the internship rather than remaining a
-one-time report.
+\section{Payroll Summaries and Staff Queries}
+In the seventh week I prepared short payroll summaries for the team. These
+summaries showed, by department, the number of employees paid, the total gross
+pay, the main deductions and the changes from the previous month. They helped
+my supervisor review the payroll quickly and explain the changes to
+management. A simple monthly control cycle, shown in Figure~4.3, was followed
+so that each payroll was checked and the lessons from it were used in the
+next month.
 
-\section{Workforce Planning Exercise}
-In the sixth and seventh weeks I assisted my supervisor in a workforce
-planning exercise for [selected departments]. The exercise followed the cycle
-shown in Figure~4.3. We began by analysing the current workforce of each
-department using the profile and turnover data. The heads of department then
-provided estimates of their future staffing requirements over the coming
-[one to three] years, taking into account expected changes in workload,
-services and technology. I estimated the internal supply of employees by
-projecting the current workforce forward, allowing for expected retirements,
-the end of contracts and departures at the observed turnover rates.
+\diagram{sr_cycle}{The monthly payroll control cycle}
 
-\diagram{sr_wfp}{The workforce planning cycle applied to selected departments}
-
-The comparison of projected demand and supply identified the positions in
-which shortages were likely to arise and those in which the organization might
-have more staff than required. For each gap, I helped to outline possible
-actions, including external recruitment, the training and promotion of
-existing employees, the redeployment of staff between departments, and
-measures to reduce turnover in critical positions. The results were
-summarized in a short report for my supervisor, which emphasized that the
-estimates should be reviewed regularly as circumstances change.
+Throughout the internship I also helped answer routine salary queries from
+staff, such as questions about leave deductions, tax or the breakdown of a
+payslip. I first checked the records, explained the calculation in simple
+words and referred any complaint or unusual case to my supervisor. This taught
+me that clear explanation is an important part of payroll work, because most
+queries come from not understanding how the salary was calculated.
 
 % =================================================================
 \chapter{Contribution and Impact on the Organization}
 This chapter evaluates the contribution of my work to the HR Department of
-\Organization. The main value of HR analytics lies in providing management
-with reliable information that was not previously available, and my
-contributions should be judged in these terms.
+\Organization. As an intern my role was supportive, but the tasks I carried
+out are a necessary part of an accurate payroll.
 
-\section{A Consolidated and Cleaned Dataset}
-The consolidated dataset brought together information that had been spread
-across several records and corrected many inconsistencies. It provides the
-department with a single, reliable source for answering questions about the
-workforce and for future analyses.
+\section{More Accurate Payroll Inputs}
+By checking attendance and leave data against approved records before the
+payroll was closed, I helped make sure that salaries were calculated on
+correct inputs and that fewer corrections were needed afterwards.
 
-\section{Evidence on Turnover and Absence}
-The turnover and absenteeism analyses gave management, for the first time, a
-quantitative view of where and when employees were leaving or absent. This
-evidence allows attention and resources to be directed towards the
-departments and issues where they are most needed, rather than being spread
-evenly or allocated on the basis of impressions.
+\section{Timely Salary Sheets}
+My help with preparing salary sheets reduced the workload of the payroll team
+during the busiest days of the month and helped the team meet the payment
+deadline.
 
-\section{A Reusable HR Dashboard}
-The HR dashboard provides management with a regular overview of the
-workforce. Because it can be updated each month by HR staff, it represents a
-lasting improvement in the department's reporting capability rather than a
-one-time contribution.
+\section{Stronger Checking of Entries}
+The comparison of each payroll with the previous month and the search for
+supporting documents strengthened the checking of payroll entries and helped
+identify differences before payment.
 
-\section{A Basis for Workforce Planning}
-The workforce planning exercise demonstrated a practical method of
-anticipating staffing needs and identified specific gaps that the
-organization can address in advance. It also provided a model that can be
-extended to other departments.
+\section{Better Records and Summaries}
+The updated payroll records made documents easier to find, and the monthly
+summaries gave my supervisor a quick overview of the payroll for review and
+reporting.
 
 \section{Summary of Contribution}
 The contributions are summarized in Table~\ref{tab:sr-impact}.
@@ -465,50 +410,42 @@ The contributions are summarized in Table~\ref{tab:sr-impact}.
 \begin{tabularx}{\linewidth}{|p{4.4cm}|X|}
 \hline
 \textbf{Contribution} & \textbf{Impact on the organization} \\ \hline
-Consolidated and cleaned dataset & One reliable source of workforce
-information. \\ \hline
-Workforce profile & Understanding of the structure of the workforce and of
-retirement risk. \\ \hline
-Turnover and retention analysis & Identification of departments and
-positions with high turnover. \\ \hline
-Absenteeism analysis & Evidence on absence patterns for further
-investigation. \\ \hline
-HR dashboard & Monthly overview of key HR metrics for management. \\ \hline
-Workforce planning exercise & Early identification of staffing gaps and
-possible actions. \\ \hline
+Attendance and leave checking & Correct inputs and fewer later
+corrections. \\ \hline
+Salary sheet preparation & Reduced workload and on-time payroll. \\ \hline
+Cross-checking of entries & Differences found and corrected before
+payment. \\ \hline
+Payroll records & Documents easy to find for audits and queries. \\ \hline
+Payroll summaries & Quick review of each month's payroll. \\ \hline
+Support with staff queries & Clear answers and fewer repeated
+complaints. \\ \hline
 \end{tabularx}
 \end{table}
 
 % =================================================================
 \chapter{Skills and Experience Gained}
 \section{Professional Competencies}
-The internship developed my competence in the practical application of HR
-analytics. I learned how to identify and collect HR data from different
-sources, how to clean and structure it for analysis, and how to calculate and
-interpret key metrics such as turnover, retention, absence and recruitment
-measures. Through the workforce planning exercise I learned how to combine
-quantitative projections with the judgement of managers to estimate future
-staffing needs. My technical proficiency in Microsoft Excel increased
-substantially, particularly in the use of lookup functions, pivot tables,
-charts and the design of dashboards.
+The internship gave me practical knowledge of the payroll process and of the
+structure of compensation in a large organization. I learned how attendance,
+leave and changes in employment affect pay, how gross and net salary are
+calculated, and which deductions are made and why. My skill in Microsoft Excel
+improved, especially in the use of formulas, lookups, sorting and filtering,
+and in comparing two months of data to find differences.
 
-Equally important, I learned how to communicate analytical findings to
-managers. I found that clear charts, simple language and a focus on the
-practical implications of the numbers were far more effective than detailed
-tables, and that findings were more readily accepted when managers had been
-involved in interpreting them.
+I also learned the importance of controls in payroll: every change must be
+approved and documented, every payroll must be checked before payment, and
+records must be kept so that any payment can be explained later.
 
 \section{Personal and Interpersonal Skills}
-The internship strengthened my attention to detail, my patience in dealing
-with imperfect data, and my discipline in documenting my work so that others
-could understand and verify it. Handling employee data reinforced my
-understanding of confidentiality and data ethics. Discussions with department
-heads improved my confidence in professional communication and my ability to
-ask questions that elicit useful information.
+The internship strengthened my attention to detail and my ability to work
+calmly to deadlines. Handling salary information taught me the importance of
+confidentiality and trust. Answering staff queries improved my communication
+skills and my patience, and working with the Finance Department showed me how
+different departments depend on each other.
 
 \section{Linking HRM Theory with Practice}
 The relationship between the concepts studied during my degree and the
-practices undertaken during the internship is summarized in
+practices I saw during the internship is summarized in
 Table~\ref{tab:sr-theory}.
 
 \begin{table}[H]
@@ -519,138 +456,127 @@ Table~\ref{tab:sr-theory}.
 \begin{tabularx}{\linewidth}{|p{4cm}|X|}
 \hline
 \textbf{HRM concept} & \textbf{Application observed or practised} \\ \hline
-HR analytics & Collection, cleaning and analysis of HR data to answer
-management questions. \\ \hline
-HR metrics & Turnover, retention, absence and recruitment measures. \\ \hline
-Human resource information systems & Consolidated dataset and monthly
-dashboard. \\ \hline
-Workforce planning & Demand and supply forecasting and gap analysis. \\ \hline
-Succession planning & Identification of positions affected by
-retirements. \\ \hline
-Evidence-based management & Use of data, combined with managers' knowledge,
-to guide decisions. \\ \hline
+Compensation management & Basic pay, allowances, variable pay and benefits set
+by policy. \\ \hline
+Payroll administration & Monthly cycle of inputs, calculation, checking and
+payment. \\ \hline
+Employee benefits & Provident fund, gratuity, EOBI and group insurance. \\ \hline
+Internal control & Approvals, supporting documents and variance checks. \\ \hline
+HR records management & Salary, leave and loan records kept for audit and
+queries. \\ \hline
+Equity theory & Clear explanation of pay helps employees see it as
+fair. \\ \hline
 \end{tabularx}
 \end{table}
 
-The comparison showed that even simple descriptive analytics can provide
-valuable insights when an organization has not previously analysed its HR
-data systematically. It also confirmed the view in the literature that the
-main barriers to HR analytics in many organizations are not technical but
-relate to the quality of data and to the habit of using evidence in decisions.
+The comparison showed that the principles taught in class, such as internal
+equity, clear pay structures and proper documentation, are applied every month
+in practice. It also showed that the success of a compensation policy depends
+on accurate administration as much as on its design.
 
 \section{Personal Growth}
-The internship gave me confidence in my ability to apply analytical methods to
-real problems and to make a useful contribution to an organization. It also
-clarified my career interests: I found the combination of data analysis and
-human resource management particularly rewarding, and I intend to develop my
-skills further in HR analytics and information systems.
+The internship gave me confidence in working with numbers and with
+confidential information in a professional office. It also helped me identify
+compensation and payroll as an area of HR in which I would like to build my
+career.
 
 % =================================================================
 \chapter{Critical Analysis}
-\section{SWOT Analysis of HR Data and Analytics}
-Table~\ref{tab:sr-swot} presents an analysis of the use of HR data in the
-organization.
+\section{SWOT Analysis of the Payroll Function}
+Table~\ref{tab:sr-swot} presents an analysis of the payroll and compensation
+function as I observed it.
 
 \begin{table}[H]
 \centering
-\caption{SWOT analysis of HR data and analytics}
+\caption{SWOT analysis of the payroll and compensation function}
 \label{tab:sr-swot}
 \small
 \begin{tabularx}{\linewidth}{|X|X|}
 \hline
 \textbf{Strengths} & \textbf{Weaknesses} \\
 \begin{itemize}[leftmargin=*,itemsep=2pt]
-\item Extensive historical records
-\item Management interest in evidence
-\item Cooperative department heads
+\item Clear compensation policy and grades
+\item Fixed monthly payroll calendar
+\item Experienced and careful staff
 \end{itemize} &
 \begin{itemize}[leftmargin=*,itemsep=2pt]
-\item Data scattered across many records
-\item Inconsistent and incomplete entries
-\item No regular HR reporting before the internship
+\item Some inputs arrive late from departments
+\item Manual checking takes time
+\item Some records kept on paper
 \end{itemize} \\ \hline
 \textbf{Opportunities} & \textbf{Threats} \\
 \begin{itemize}[leftmargin=*,itemsep=2pt]
-\item Monthly dashboard as a standard report
-\item Affordable HR software with built-in reports
-\item Workforce planning in all departments
+\item Online leave and attendance system
+\item Employee self-service payslips
+\item Automatic variance reports
 \end{itemize} &
 \begin{itemize}[leftmargin=*,itemsep=2pt]
-\item Wrong conclusions from poor data
-\item Misuse of metrics to judge individuals
-\item Loss of skills through unplanned retirements
+\item Errors that reduce employee trust
+\item Frequent changes in tax rules
+\item Risk of salary data leaking
 \end{itemize} \\ \hline
 \end{tabularx}
 \end{table}
 
-The analysis indicates that the organization possesses the raw material for
-effective HR analytics in its extensive records and enjoys the support of
-management, but that the fragmentation and inconsistency of its data limit
-what can be achieved. The most valuable improvements therefore lie in data
-management rather than in advanced analytical techniques.
+The analysis shows that the payroll function rests on a clear policy and
+careful staff, but that its speed and reliability depend on receiving complete
+inputs on time. The most useful improvements lie in collecting inputs
+electronically and in automating routine checks.
 
 \section{Problems Faced and Lessons Learned}
-The first and most significant difficulty was the quality of the data, which
-required extensive cleaning before any analysis was possible. I learned to
-allow sufficient time for data preparation, to document every correction and
-to verify doubtful entries against original documents. The lesson was that
-reliable analysis begins with reliable data, and that improving the recording
-of data at its source is more effective than correcting it later.
+The first difficulty was understanding the many parts of a salary and the
+rules for each deduction. I overcame this by studying sample salary sheets,
+asking questions and keeping my own notes. The lesson was that payroll looks
+simple from outside but involves many rules that must be applied
+consistently.
 
-A second difficulty concerned the interpretation of findings. Some patterns in
-the data, such as higher absence in particular departments, could be
-explained in several ways, and I was initially tempted to draw conclusions
-that were not justified. Discussion with my supervisor and department heads
-taught me to treat metrics as questions to be investigated rather than as
-answers, and to be cautious in presenting findings that might be read as
-criticism of particular managers or employees.
+A second difficulty was missing or late inputs, such as leave forms that had
+not been submitted before the payroll was closed. I learned to follow up
+politely but firmly and to record clearly which items were pending, so that
+nothing was forgotten.
 
-A third difficulty was the uncertainty of forecasts in the workforce planning
-exercise, since future requirements depend on decisions that had not yet been
-made. I learned to present forecasts as ranges based on stated assumptions
-and to emphasize the need for regular review.
+A third difficulty was answering staff queries when I did not yet know the
+answer. I learned not to guess, to check the records first and to refer
+difficult cases to my supervisor, which protected both the employee and the
+organization.
 
 \section{Recommendations}
 On the basis of the analysis, several recommendations are made. First, the
-organization should maintain the consolidated dataset as the authoritative
-record of its workforce, with standard categories and clear responsibility
-for keeping it up to date. Second, the HR dashboard should be updated monthly
-and reviewed by management as a standard part of its meetings, so that
-emerging issues are identified early.
+organization should set and communicate a fixed cut-off date for all payroll
+inputs, after which changes move to the next month, so that the payroll team
+has enough time to check the data. Second, leave and attendance should be
+recorded through an online system that feeds the payroll directly, reducing
+manual entry and missing forms.
 
-Third, the organization should improve the recording of data at its source,
-for example by recording a standard reason for every departure and by
-distinguishing clearly between types of absence. Fourth, the workforce
-planning exercise should be extended to all departments and repeated
-annually as part of the budgeting process. Finally, in the longer term, the
-organization should consider adopting an HR information system with built-in
-reporting, which would reduce manual effort and improve the reliability of HR
-data.
+Third, a standard variance report comparing each payroll with the previous
+month should be produced automatically and reviewed before every payment.
+Fourth, employees should be able to view their payslips and leave balances
+through a self-service portal, which would reduce routine queries. Finally,
+payroll staff should receive regular updates on changes in tax and
+contribution rules so that the payroll always follows the latest law.
 
 % =================================================================
 \chapter{Conclusion}
-The internship in the Human Resource Department of \Organization{} provided a
-valuable introduction to HR analytics and workforce planning. Over eight weeks
-I collected and cleaned HR data, analysed the profile of the workforce,
-measured turnover and absenteeism, developed a monthly HR dashboard and
-assisted in a workforce planning exercise. These activities showed me how
-evidence drawn from an organization's own records can inform decisions about
-its people, and how the value of such evidence depends on the quality of data
-and on the involvement of managers in its interpretation.
+The internship in the Human Resource Department of \Organization{} gave me a
+practical understanding of payroll and compensation in a large insurance
+company. I collected and checked attendance and leave data, helped prepare
+salary sheets, cross-checked payroll entries, maintained payroll records,
+prepared summaries and helped answer staff queries. These activities showed me
+how a compensation policy is turned into accurate monthly payments, and how
+much depends on correct inputs, careful checking and good records.
 
-My work contributed to the department through a consolidated dataset, new
-evidence on turnover and absence, a reusable dashboard and a practical model
-for workforce planning. In return, the internship developed my analytical and
-technical skills, my ability to communicate findings and my understanding of
-the ethical handling of employee data. It has confirmed my interest in a
-career that combines human resource management with data analysis.
+My work supported the payroll team in meeting its deadlines and in finding
+errors before payment. In return, the internship developed my skills in Excel,
+my attention to detail, my understanding of confidentiality and my confidence
+in dealing with staff. It has confirmed my interest in a career in
+compensation and payroll management.
 
 \section{Future Work}
-Future study could examine the adoption of HR analytics by organizations in
-Azad Jammu and Kashmir and the factors that encourage or hinder it. A further
-area of interest would be the analysis of the causes of employee turnover in
-the region, using data from several organizations to identify common patterns
-and effective retention practices.
+Future study could compare payroll practices in insurance companies and other
+organizations in Pakistan, and examine how the move to online HR and payroll
+systems affects accuracy, cost and employee satisfaction. A further area of
+interest would be how employees' understanding of their pay affects their
+perception of fairness and their motivation.
 
 % =================================================================
 \chapter*{References}
@@ -658,10 +584,11 @@ and effective retention practices.
 \begin{enumerate}[label={[\arabic*]}]
   \item G.\ Dessler, \textit{Human Resource Management}, 16th ed.\ Pearson, 2020.
   \item M.\ Armstrong and S.\ Taylor, \textit{Armstrong's Handbook of Human Resource Management Practice}, 15th ed.\ Kogan Page, 2020.
-  \item M.\ R.\ Edwards and K.\ Edwards, \textit{Predictive HR Analytics: Mastering the HR Metric}, 2nd ed.\ Kogan Page, 2019.
-  \item J.\ Fitz-enz and J.\ R.\ Mattox, \textit{Predictive Analytics for Human Resources}. Wiley, 2014.
-  \item J.\ H.\ Marler and J.\ W.\ Boudreau, ``An evidence-based review of HR analytics,'' \textit{The International Journal of Human Resource Management}, vol.\ 28, no.\ 1, pp.\ 3-26, 2017.
-  \item [Internship certificate issued by \Organization, to be added when received.]
+  \item B.\ Gerhart and J.\ M.\ Newman, \textit{Compensation}, 13th ed.\ McGraw-Hill, 2020.
+  \item J.\ S.\ Adams, ``Inequity in social exchange,'' \textit{Advances in Experimental Social Psychology}, vol.\ 2, pp.\ 267-299, 1965.
+  \item Government of Pakistan, \textit{Income Tax Ordinance, 2001}.
+  \item Jubilee General Insurance Company Limited, official website, https://jubileegeneral.com.pk.
+  \item [Experience letter issued by \Organization, to be added when received.]
 \end{enumerate}
 
 \CertificateAppendix{certificate.png}
