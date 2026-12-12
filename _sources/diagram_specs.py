@@ -498,4 +498,46 @@ SPECS = {
         ("Final report and handover", 8, 8),
         ("Front desk and visitor handling", 1, 8),
     ], 8, ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7', 'Week 8']]),
+    "sh_org": ("tree", [(
+        "Head of Organization", [
+            ("Head of Human Resources", [
+                ("HR Officers", [("Intern (Talent Management)", [])]),
+                ("Administration Staff", []),
+            ]),
+            ("Other Departments", [("Department Heads and Staff", [])]),
+        ])]),
+    "sh_talent": ("cycle", [[
+        "Attract and select",
+        "Assess skills and potential",
+        "Develop and mentor",
+        "Plan careers and succession",
+        "Recognize and retain",
+        "Review talent outcomes",
+    ], "Talent\nManagement"]),
+    "sh_competency": ("flow", [[
+        "Review job descriptions",
+        "Identify core competencies",
+        "Define behavioural levels",
+        "Validate with managers",
+        "Survey staff skills",
+        "Compare skills with needs",
+        "Report gaps and priorities",
+        "Update the framework",
+    ]], {"per_row": 4}),
+    "sh_succession": ("converge", [[
+        "Key positions identified",
+        "Skills inventory results",
+        "Performance and potential ratings",
+        "Development plans and mentoring",
+    ], "Succession plan: ready successors for key roles and a development path for each"]),
+    "sh_gantt": ("gantt", [[
+        ("Orientation and HR procedures", 1, 1),
+        ("Competency framework drafting", 2, 3),
+        ("Skills inventory survey and analysis", 3, 4),
+        ("Career path mapping", 5, 5),
+        ("Succession planning for key roles", 6, 6),
+        ("Mentoring scheme and stay interviews", 7, 7),
+        ("Final report and handover", 8, 8),
+        ("Routine HR support and filing", 1, 8),
+    ], 8, ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7', 'Week 8']]),
 }
