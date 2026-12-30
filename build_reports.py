@@ -5,11 +5,11 @@ For each source this script writes  <Folder Name>/Internship_Report_<Name>.docx
 using the University of Kotli report layout: Times New Roman 12 pt, 1.5 line
 spacing, cover page with logo, roman page numbers for the front matter,
 arabic page numbers from Chapter 1, automatic Table of Contents and List of
-Tables, and the intern's certificate (first PDF in the folder) as Appendix A.
+Tables. Certificates stay separate files and are not added to the report.
 
 Usage:  python build_reports.py                 # all interns
         python build_reports.py "Ali Matloob"   # one intern
-Needs:  pip install python-docx pymupdf pillow
+Needs:  pip install python-docx pillow
 """
 import glob
 import io
@@ -17,7 +17,6 @@ import os
 import re
 import sys
 
-import pymupdf
 from docx import Document
 from docx.enum.section import WD_SECTION
 from docx.enum.style import WD_STYLE_TYPE
@@ -226,7 +225,7 @@ def parse_body(body):
             dm = re.match(r"\\diagram\{([^}]*)\}\{(.*)\}\s*$", l)
             if m:
                 end_para()
-                blocks.append(("certificate", None))
+                pass  # certificates are kept as separate files
             elif dm:
                 end_para()
                 blocks.append(("diagram", (dm.group(1), dm.group(2))))
@@ -397,8 +396,6 @@ class Report:
                 lab = re.search(r"\\label\{([^}]*)\}", d)
                 if lab:
                     refs[lab.group(1)] = f"{ch}.{tab}"
-            elif kind == "certificate":
-                toc.append((1, "Appendix A: Internship Certificate"))
         return refs, toc
 
     def styles(self):
@@ -692,32 +689,6 @@ class Report:
         r.bold = True
         add_runs(c, inline(caption, self.refs))
 
-    def certificate(self):
-        self.heading("Appendix A: Internship Certificate", 1, page_break=True)
-        self.para("The internship completion certificate issued by \\Organization{} is reproduced below.")
-        files = [f for f in glob.glob(os.path.join(self.folder, "*"))
-                 if f.lower().endswith((".pdf", ".jpg", ".jpeg", ".png"))
-                 and not os.path.basename(f).startswith("Internship_Report_")]
-        if not files:
-            self.para("[Certificate to be attached]", align=WD_ALIGN_PARAGRAPH.CENTER)
-            return
-        if files[0].lower().endswith(".pdf"):
-            page = pymupdf.open(files[0])[0]
-            png = page.get_pixmap(dpi=150).tobytes("png")
-            w, h = page.rect.width, page.rect.height
-        else:
-            from PIL import Image
-            with open(files[0], "rb") as f:
-                png = f.read()
-            w, h = Image.open(io.BytesIO(png)).size
-        width = min(TEXT_WIDTH_CM, 17.5 * w / h)
-        p = self.doc.add_paragraph()
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p.add_run().add_picture(io.BytesIO(png), width=Cm(width))
-        p = self.doc.add_paragraph()  # not "Caption": keeps it out of the List of Tables
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        add_runs(p, self.r("Internship certificate issued by \\OrgShort"), 11)
-
     def new_section(self, fmt):
         s = self.doc.add_section(WD_SECTION.NEW_PAGE)
         set_margins(s)
@@ -790,8 +761,6 @@ class Report:
                 self.para(inner.strip(), align=WD_ALIGN_PARAGRAPH.RIGHT)
             elif kind == "table":
                 self.table(d)
-            elif kind == "certificate":
-                self.certificate()
         # ask Word to refresh TOC / page fields when the file is opened
         settings = self.doc.settings.element
         uf = OxmlElement("w:updateFields")

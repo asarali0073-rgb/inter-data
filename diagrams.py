@@ -302,4 +302,8 @@ LAYOUTS = {"flow": flow, "tree": tree, "cycle": cycle, "hub": hub, "converge": c
 
 def render(spec):
     kind, args, kwargs = spec[0], spec[1], (spec[2] if len(spec) > 2 else {})
+    if "theme" in kwargs:
+        import diagram_themes
+        kwargs = dict(kwargs)
+        return diagram_themes.render(kwargs.pop("theme"), kind, args, kwargs)
     return LAYOUTS[kind](*args, **kwargs)

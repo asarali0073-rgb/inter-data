@@ -31,7 +31,7 @@ SPECS = {
         ("Business and attendance reports", 5, 5),
         ("Customer and policyholder service", 6, 6),
         ("Training and motivation meetings", 7, 7),
-        ("Review and handover", 8, 8),
+        ("Review and handover", 7, 7),
         ("Daily office support and filing", 1, 8),
     ], 8, ["6 Jul", "13 Jul", "20 Jul", "27 Jul", "3 Aug", "10 Aug", "17 Aug", "24 Aug"]]),
     "ali_recruit": ("flow", [[
@@ -284,10 +284,10 @@ SPECS = {
         ("Recruitment and screening", 4, 8),
         ("Interview coordination", 6, 8),
         ("Onboarding support", 7, 9),
-        ("HR policy documentation", 9, 11),
-        ("Final report and handover", 12, 12),
-        ("Personnel records and filing", 1, 12),
-    ], 12, ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8', 'W9', 'W10', 'W11', 'W12']]),
+        ("HR policy documentation", 9, 10),
+        ("Final report and handover", 11, 11),
+        ("Personnel records and filing", 1, 11),
+    ], 11, ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8', 'W9', 'W10', 'W11']]),
     "bq_org": ("tree", [(
         "Head of Organization", [
             ("Head of Human Resources", [
@@ -412,6 +412,8 @@ SPECS = {
         ("Final report and handover", 11, 11),
         ("Employee communication and filing", 1, 11),
     ], 11, ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8', 'W9', 'W10', 'W11']]),
+
+    # ------------------------------------------------------------ Sarkhan Riaz (payroll)
     "sr_org": ("tree", [(
         "Chief Executive Officer", [
             ("Human Resource Department", [
@@ -420,31 +422,36 @@ SPECS = {
             ]),
             ("Finance", []),
             ("Vision 2035 sector teams", []),
-        ])]),
+        ])], {"theme": "ledger"}),
     "sr_payroll": ("flow", [[
-        "Collect attendance and leave",
-        "Record joiners, leavers and changes",
-        "Calculate gross pay",
-        "Apply deductions",
-        "Prepare salary sheet",
-        "Check and approve",
-        "Pay through bank and issue payslips",
-        "File records and reports",
-    ]], {"per_row": 4}),
+        "Attendance and leave records",
+        "Joiners, leavers and other changes",
+        "Gross pay calculation",
+        "Deduction records",
+        "Salary sheet",
+        "Check and approval",
+        "Bank payment note and payslips",
+        "Records filed",
+    ]], {"per_row": 4, "theme": "ledger",
+         "icons": ["cal", "swap", "calc", "minus", "table", "check", "bank", "archive"]}),
     "sr_comp": ("converge", [[
-        "Basic salary by grade",
+        "Basic salary (Set by grade)",
         "Allowances (house rent, conveyance, medical)",
         "Variable pay (overtime, incentives)",
         "Benefits (provident fund, gratuity, insurance)",
-    ], "Total compensation of the employee"]),
+    ], "Total compensation of the employee"],
+        {"theme": "ledger", "title": "Compensation record: cover sheet",
+         "icons": ["coin", "home", "up", "shield"], "target_icon": "calc"}),
     "sr_cycle": ("cycle", [[
         "Set input cut-off date",
         "Collect and check inputs",
-        "Run payroll",
+        "Assemble payroll papers",
         "Compare with last month",
-        "Correct and approve",
-        "Review lessons for next month",
-    ], "Monthly\nPayroll"]),
+        "Flag differences and file approval",
+        "Note what to watch next month",
+    ], "Monthly\nPayroll"],
+        {"theme": "ledger", "centre_icon": "cal",
+         "icons": ["clock", "inbox", "table", "swap", "check", "edit"]}),
     "sr_gantt": ("gantt", [[
         ("Orientation and confidentiality", 1, 1),
         ("Compensation records and calendar", 2, 2),
@@ -454,7 +461,9 @@ SPECS = {
         ("Organizing payroll project records", 6, 7),
         ("Summaries, review and handover", 7, 7),
         ("Project records kept throughout", 1, 7),
-    ], 7, ["29 Jun", "6 Jul", "13 Jul", "20 Jul", "27 Jul", "3 Aug", "10 Aug"]]),
+    ], 7, ["29 Jun", "6 Jul", "13 Jul", "20 Jul", "27 Jul", "3 Aug", "10 Aug"]], {"theme": "ledger"}),
+
+    # ------------------------------------------------------------ Waris Asif (HR records)
     "wa_org": ("tree", [(
         "Chief Executive Officer", [
             ("Human Resource Department", [
@@ -464,7 +473,7 @@ SPECS = {
                 ("Sector project teams", []),
             ]),
             ("Finance", []),
-        ])]),
+        ])], {"theme": "records"}),
     "wa_comm": ("hub", ["HR\nOperations", [
         "Management",
         "Vision 2035 teams",
@@ -472,7 +481,8 @@ SPECS = {
         "Finance",
         "New joiners",
         "Project records",
-    ]], {"bw": 480, "bh": 180}),
+    ]], {"bw": 480, "bh": 180, "theme": "records", "centre_icon": "people",
+         "icons": ["brief", "grid", "people", "bank", "add", "folder"]}),
     "wa_records": ("cycle", [[
         "Create or receive record",
         "File and index",
@@ -480,7 +490,9 @@ SPECS = {
         "Use and retrieve",
         "Retain securely",
         "Archive",
-    ], "HR\nRecords"]),
+    ], "HR\nRecords"],
+        {"theme": "records", "centre_icon": "folder",
+         "icons": ["inbox", "list", "edit", "search", "lock", "archive"]}),
     "wa_onboard": ("flow", [[
         "Offer accepted",
         "Collect documents",
@@ -490,18 +502,21 @@ SPECS = {
         "Payroll and benefit forms",
         "Joining report",
         "First-day induction",
-    ]], {"per_row": 4}),
+    ]], {"per_row": 4, "theme": "records",
+         "icons": ["add", "inbox", "search", "folder", "table", "coin", "doc", "people"]}),
     "wa_gantt": ("gantt", [[
         ("Orientation and confidentiality", 1, 1),
         ("Vision 2035 record system", 2, 2),
         ("Programme progress reports", 3, 4),
         ("Employee and attendance records", 4, 5),
         ("Routine HR documents", 6, 6),
-        ("Onboarding records for new staff", 6, 7),
-        ("Filing, indexing and archiving", 7, 8),
-        ("Review and handover", 8, 8),
-        ("Project records kept throughout", 1, 8),
-    ], 8, ["29 Jun", "6 Jul", "13 Jul", "20 Jul", "27 Jul", "3 Aug", "10 Aug", "17 Aug"]]),
+        ("Onboarding records for new staff", 6, 6),
+        ("Filing, indexing and archiving", 6, 7),
+        ("Review and handover", 7, 7),
+        ("Project records kept throughout", 1, 7),
+    ], 7, ["29 Jun", "6 Jul", "13 Jul", "20 Jul", "27 Jul", "3 Aug", "10 Aug"]], {"theme": "records"}),
+
+    # ------------------------------------------------------------ Sarmad Hayat (talent)
     "sh_org": ("tree", [(
         "Chief Executive Officer", [
             ("Human Resource Department", [
@@ -512,7 +527,7 @@ SPECS = {
                 ("Solar, Healthcare, Broadband", []),
             ]),
             ("Finance", []),
-        ])]),
+        ])], {"theme": "growth"}),
     "sh_talent": ("cycle", [[
         "Identify talent needs of Vision 2035",
         "Prepare competency and skills reports",
@@ -520,7 +535,9 @@ SPECS = {
         "Keep succession and mentoring records",
         "Report findings to HR",
         "File and hand over project records",
-    ], "Talent\nRecords"]),
+    ], "Talent\nRecords"],
+        {"theme": "growth", "centre_icon": "star",
+         "icons": ["target", "doc", "path", "people", "send", "folder"]}),
     "sh_competency": ("flow", [[
         "Review Vision 2035 roles",
         "Draft competency notes",
@@ -530,13 +547,15 @@ SPECS = {
         "Write the skills report",
         "File the report and working papers",
         "Update the project record",
-    ]], {"per_row": 4}),
+    ]], {"per_row": 4, "theme": "growth",
+         "icons": ["search", "edit", "chat", "list", "swap", "doc", "folder", "check"]}),
     "sh_succession": ("converge", [[
         "Key roles in the six sectors",
         "Skills inventory records",
         "Manager notes on readiness",
         "Development and mentoring notes",
-    ], "Succession report and the project record for each key role"]),
+    ], "Succession report and the project record for each key role"],
+        {"theme": "growth", "target_icon": "people", "icons": ["star", "list", "up", "chat"]}),
     "sh_gantt": ("gantt", [[
         ("Orientation to Vision 2035 and HR", 1, 1),
         ("Talent needs report for the six sectors", 2, 3),
@@ -544,7 +563,7 @@ SPECS = {
         ("Career path records", 5, 5),
         ("Succession records for key roles", 6, 6),
         ("Mentoring notes and stay-interview record", 7, 7),
-        ("Final report and handover of records", 8, 8),
-        ("Project records kept throughout", 1, 8),
-    ], 8, ["25 Jun", "2 Jul", "9 Jul", "16 Jul", "23 Jul", "30 Jul", "6 Aug", "13 Aug"]]),
+        ("Final report and handover of records", 7, 7),
+        ("Project records kept throughout", 1, 7),
+    ], 7, ["29 Jun", "6 Jul", "13 Jul", "20 Jul", "27 Jul", "3 Aug", "10 Aug"]], {"theme": "growth"}),
 }

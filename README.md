@@ -10,8 +10,8 @@ Each intern's folder contains:
 All reports use the same University of Kotli AJK report layout (based on the
 department's FYP thesis format): cover page with university logo, Internship
 Details, Plagiarism Free Certificate, Abstract, Acknowledgment, Table of
-Contents, List of Tables, List of Figures, eight chapters, References and the
-certificate as Appendix A. Font: Times New Roman 12 pt, 1.5 line spacing, A4.
+Contents, List of Tables, List of Figures, eight chapters and References. The
+certificate is kept as a separate file and is not added to the report. Font: Times New Roman 12 pt, 1.5 line spacing, A4.
 
 Each report has diagrams drawn for that intern's own work (organization chart,
 workflows of the tasks they did, process cycles and an internship timeline).
@@ -39,7 +39,7 @@ choose **Update Field → Update entire table**.
 3. Run `python build_reports.py "<Folder Name>"` (or `python build_reports.py`
    for everyone). The Word report is written into the intern's folder.
 
-Requires `pip install python-docx pymupdf pillow`. If Microsoft Word is
+Requires `pip install python-docx pillow`. If Microsoft Word is
 installed, the script also lets Word fill in the Table of Contents page
 numbers.
 
